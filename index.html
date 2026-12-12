@@ -1,0 +1,1832 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<meta name="description" content="Liang Xi (Lamsy, 梁希) — AI design specialist in pet e-commerce, Shenzhen and Hong Kong. HK rental dashboard, Buddylala.ai, HELLO MEOW stickers, AI short videos, original character Duoduo, project coordination and data analytics." />
+<link rel="icon" href="data:," />
+<title>Liang Xi (Lamsy) 梁希 — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Jost:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&family=Parisienne&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --cream:#faf5ec;
+    --cream-2:#f4ecdd;
+    --paper:#fffdf7;
+    --blue:#b7d3ea;
+    --blue-soft:#cfe2f2;
+    --blue-card:#bcd8ee;
+    --beige:#e9dcc3;
+    --beige-2:#e2d0ae;
+    --yellow:#f7ecc0;
+    --blush:#f3e2d0;
+    --brown:#4a2c1a;
+    --brown-deep:#3d2312;
+    --brown-2:#7a5a3e;
+    --brown-3:#a3805f;
+    --line:#ddc9a8;
+    --shadow:0 14px 34px rgba(74,44,26,.14);
+    --radius:6px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none!important;transition:none!important}
+  }
+  body{
+    margin:0;
+    background:var(--cream);
+    background-image:radial-gradient(rgba(163,128,95,.10) 1px,transparent 1.4px);
+    background-size:26px 26px;
+    color:var(--brown);
+    font-family:"Jost","Noto Sans TC",-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;
+    font-size:16.5px;
+    line-height:1.65;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  a{color:inherit}
+  img{max-width:100%}
+  button{font:inherit;cursor:pointer}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+  @media (max-width:560px){.wrap{padding:0 16px}}
+  ::selection{background:var(--blue);color:var(--brown-deep)}
+
+  /* washi tape, reused through pseudo-elements */
+  .portrait::before,.project::before,.skill-group::before,.poster-card::before{
+    content:"";position:absolute;z-index:3;pointer-events:none;
+    width:104px;height:28px;
+    background:repeating-linear-gradient(45deg,rgba(167,201,230,.80) 0 9px,rgba(205,227,244,.80) 9px 18px);
+    clip-path:polygon(3% 6%,97% 0,100% 48%,96% 100%,2% 94%,0 52%);
+    box-shadow:0 2px 5px rgba(74,44,26,.12);
+  }
+
+  /* ---------- top bar : light blue, like the reference ---------- */
+  .topbar{
+    position:sticky;top:0;z-index:20;
+    background:var(--blue);
+    border-bottom:1px solid rgba(74,44,26,.18);
+  }
+  .topbar-in{display:flex;align-items:center;gap:14px;min-height:62px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;padding:6px 0;color:var(--brown-deep)}
+  .brand .paw{width:22px;height:22px;color:var(--brown);flex:none}
+  .brand > span{font-family:"Parisienne",cursive;font-size:1.72rem;line-height:1;white-space:nowrap}
+  .brand small{font-family:"Noto Serif TC",serif;font-size:.92rem;font-weight:600;letter-spacing:.14em;margin-left:4px}
+  @media (max-width:560px){.brand{gap:7px}.brand .paw{width:18px;height:18px}.brand > span{font-size:1.28rem}.brand small{font-size:.82rem}.lang{margin-left:6px}.lang button{padding:6px 11px;min-width:44px;font-size:.84rem}}
+  .topnav{margin-left:auto;display:flex;align-items:center;gap:2px}
+  .topnav a{
+    text-decoration:none;font-size:.8rem;font-weight:600;letter-spacing:.13em;text-transform:uppercase;
+    color:var(--brown);padding:10px 11px;min-height:40px;display:inline-flex;align-items:center;
+    border-bottom:1.5px solid transparent;
+  }
+  .topnav a:hover{border-bottom-color:var(--brown)}
+  @media (max-width:820px){.topnav a.navlink{display:none}}
+  .lang{display:flex;flex:none;background:rgba(255,253,247,.65);border:1px solid rgba(74,44,26,.35);border-radius:999px;padding:3px;margin-left:10px}
+  .lang button{
+    border:0;background:transparent;color:var(--brown-2);font-weight:600;font-size:.86rem;
+    padding:6px 14px;border-radius:999px;min-height:34px;min-width:48px;white-space:nowrap;
+  }
+  .lang button[aria-pressed="true"]{background:var(--brown);color:var(--cream)}
+
+  /* ---------- hero ---------- */
+  .hero{padding:66px 0 10px}
+  @media (max-width:560px){.hero{padding:42px 0 6px}}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.8fr);gap:56px;align-items:center}
+  @media (max-width:860px){.hero-grid{grid-template-columns:1fr;gap:44px}}
+  .portrait{
+    position:relative;margin:0;background:var(--paper);padding:14px 14px 4px;
+    border:1px solid rgba(163,128,95,.35);box-shadow:var(--shadow);
+    transform:rotate(1.6deg);
+  }
+  .portrait::before{top:-14px;left:50%;transform:translateX(-50%) rotate(-3deg)}
+  .portrait img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:center top;background:#fff}
+  .portrait figcaption{
+    display:flex;align-items:baseline;justify-content:space-between;gap:14px;flex-wrap:wrap;
+    padding:14px 6px 14px;
+  }
+  .portrait .p-name{font-family:"Cormorant Garamond","Noto Serif TC",serif;font-weight:600;font-size:1.28rem}
+  .portrait .p-name .zh{font-family:"Noto Serif TC",serif}
+  .portrait .p-role{color:var(--brown-2);font-size:.9rem;text-align:right;font-style:italic;font-family:"Cormorant Garamond","Noto Serif TC",serif;font-size:1.02rem}
+  @media (max-width:860px){
+    .hero-grid{display:flex;flex-direction:column;align-items:stretch}
+    .portrait{order:-1;max-width:330px;width:100%;margin:0 auto}
+    .portrait figcaption{flex-direction:column;gap:3px}
+    .portrait .p-role{text-align:left}
+  }
+  /* postage stamp pinned to the portrait corner */
+  .stamp{
+    position:absolute;right:-16px;bottom:52px;z-index:4;transform:rotate(7deg);
+    background:var(--paper);padding:5px;box-shadow:0 8px 20px rgba(74,44,26,.22);
+  }
+  .stamp-in{
+    border:1.5px dashed var(--brown-3);
+    background:linear-gradient(150deg,var(--blue-soft),var(--beige));
+    padding:7px 10px 5px;text-align:center;color:var(--brown-deep);
+  }
+  .stamp-in svg{width:20px;height:20px;display:block;margin:0 auto 1px;color:var(--brown)}
+  .stamp-in .stamp-txt{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:600;font-size:.95rem;line-height:1.1;letter-spacing:.04em}
+  @media (max-width:560px){.stamp{right:-6px;bottom:64px}}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:10px;font-size:.78rem;font-weight:600;
+    letter-spacing:.22em;text-transform:uppercase;color:var(--brown-2);
+  }
+  .eyebrow::before{content:"";width:34px;height:1px;background:var(--brown-3)}
+  .eyebrow .dot{display:none}
+  h1{
+    margin:20px 0 0;font-family:"Cormorant Garamond","Noto Serif TC",serif;
+    font-size:clamp(2.9rem,7vw,4.7rem);line-height:1.06;font-weight:600;color:var(--brown-deep);
+  }
+  h1 .zh{font-family:"Noto Serif TC",serif;font-weight:700;letter-spacing:.05em;font-size:.92em}
+  h1 .accent{font-style:italic;font-weight:500}
+  .role{
+    margin:18px 0 0;font-family:"Cormorant Garamond","Noto Serif TC",serif;font-style:italic;
+    font-size:clamp(1.3rem,2.6vw,1.55rem);font-weight:500;color:var(--brown-2);line-height:1.4;
+  }
+  .summary{margin:14px 0 0;max-width:38rem;color:var(--brown-2);font-size:1.03rem}
+  .meta-line{display:flex;flex-wrap:wrap;gap:9px;margin-top:24px}
+  .meta-line span{
+    font-size:.9rem;font-weight:500;color:var(--brown);
+    padding:6px 14px;border-radius:999px;border:1px solid rgba(74,44,26,.16);
+  }
+  .meta-line span:nth-child(1){background:var(--blue-soft);transform:rotate(-1deg)}
+  .meta-line span:nth-child(2){background:var(--yellow);transform:rotate(.8deg)}
+  .meta-line span:nth-child(3){background:var(--beige);transform:rotate(-.6deg)}
+  .meta-line span:nth-child(4){background:var(--blush);transform:rotate(1deg)}
+  .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:600;
+    padding:12px 24px;border-radius:999px;min-height:48px;font-size:.98rem;letter-spacing:.02em;
+    border:1.5px solid var(--brown);transition:background .15s ease,color .15s ease,transform .15s ease;
+  }
+  .btn svg{width:18px;height:18px;flex:none}
+  .btn.primary{background:var(--brown);color:var(--cream)}
+  .btn.primary:hover{background:var(--brown-deep);transform:rotate(-.6deg)}
+  .btn.ghost{background:transparent;color:var(--brown)}
+  .btn.ghost:hover{background:var(--blue-soft);transform:rotate(.6deg)}
+  /* email : clicking Email me copies the address directly */
+  .btn.ghost.copied{background:var(--blue-soft);color:var(--brown-deep)}
+  .foot-links button.copied{background:var(--blue-soft);color:var(--brown-deep)}
+
+
+  /* ---------- stats : pastel scrapbook cards ---------- */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin:58px 0 0}
+  @media (max-width:820px){.stats{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:460px){.stats{grid-template-columns:1fr}}
+  .stat{padding:24px 22px 22px;border-radius:var(--radius);box-shadow:0 10px 24px rgba(74,44,26,.10);border:1px solid rgba(74,44,26,.08)}
+  .stat:nth-child(1){background:var(--blue-card);transform:rotate(-1.1deg)}
+  .stat:nth-child(2){background:var(--beige);transform:rotate(.9deg)}
+  .stat:nth-child(3){background:var(--yellow);transform:rotate(-.8deg)}
+  .stat:nth-child(4){background:var(--blush);transform:rotate(1.1deg)}
+  .stat .num{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:600;font-size:clamp(2rem,4vw,2.6rem);line-height:1.05;color:var(--brown-deep)}
+  .stat .num .unit{font-size:.52em;font-style:normal;font-family:"Jost","Noto Sans TC",sans-serif;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--brown-2)}
+  .stat .lab{margin-top:8px;font-size:.93rem;color:var(--brown-2);line-height:1.5}
+
+  /* ---------- marquee ribbon ---------- */
+  .marquee{
+    margin:64px calc(50% - 50vw) 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    overflow:hidden;padding:12px 0;background:rgba(255,253,247,.55);
+  }
+  .marquee-track{display:flex;width:max-content;animation:marquee 36s linear infinite}
+  .marquee span{
+    font-family:"Cormorant Garamond","Noto Serif TC",serif;font-style:italic;font-weight:500;
+    font-size:1.18rem;color:var(--brown-2);white-space:nowrap;padding-right:.6em;
+  }
+  @keyframes marquee{to{transform:translateX(-50%)}}
+
+  /* ---------- sections ---------- */
+  section{padding:74px 0 0}
+  @media (max-width:560px){section{padding:54px 0 0}}
+  .sec-head{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;margin-bottom:10px}
+  .sec-head .no{
+    font-size:.78rem;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--brown-3);
+    display:inline-flex;align-items:center;gap:12px;
+  }
+  .sec-head .no::before,.sec-head .no::after{content:"";width:30px;height:1px;background:var(--line)}
+  .sec-head h2{
+    margin:0;font-family:"Cormorant Garamond","Noto Serif TC",serif;font-style:italic;font-weight:600;
+    font-size:clamp(2.3rem,4.6vw,3.1rem);line-height:1.12;color:var(--brown-deep);
+  }
+  .sec-sub{margin:0 auto 30px;color:var(--brown-2);max-width:42rem;text-align:center}
+  .filters{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 30px;justify-content:center}
+  .filters button{
+    border:1.5px solid rgba(74,44,26,.4);background:transparent;color:var(--brown);
+    font-weight:600;font-size:.92rem;padding:9px 19px;border-radius:999px;min-height:42px;
+    transition:background .15s ease,color .15s ease,transform .15s ease;
+  }
+  .filters button:hover{background:var(--blue-soft);transform:rotate(-.7deg)}
+  .filters button[aria-pressed="true"]{background:var(--brown);border-color:var(--brown);color:var(--cream)}
+
+  /* ---------- projects : pastel collage cards ---------- */
+  .projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 26px}
+  @media (max-width:820px){.projects{grid-template-columns:1fr}}
+  .project{
+    position:relative;border-radius:var(--radius);padding:34px 32px 30px;
+    border:1px solid rgba(74,44,26,.09);box-shadow:0 12px 28px rgba(74,44,26,.10);
+    display:flex;flex-direction:column;
+  }
+  .project[hidden]{display:none}
+  .project::before{top:-13px;left:30px;transform:rotate(-4deg)}
+  .project:nth-child(2){background:var(--beige);transform:rotate(-.7deg)}
+  .project:nth-child(3){background:var(--blue-card);transform:rotate(.7deg)}
+  .project:nth-child(3)::before{background:repeating-linear-gradient(45deg,rgba(240,214,150,.85) 0 9px,rgba(247,236,192,.85) 9px 18px);left:auto;right:34px;transform:rotate(4deg)}
+  .project:nth-child(4){background:var(--yellow);transform:rotate(.6deg)}
+  .project:nth-child(5){background:var(--blush);transform:rotate(-.6deg)}
+  .project:nth-child(5)::before{background:repeating-linear-gradient(45deg,rgba(167,201,230,.8) 0 9px,rgba(205,227,244,.8) 9px 18px);left:auto;right:30px;transform:rotate(-5deg)}
+  .project:nth-child(6){background:var(--blue-soft);transform:rotate(-.7deg)}
+  .project:nth-child(6)::before{background:repeating-linear-gradient(45deg,rgba(233,220,195,.9) 0 9px,rgba(244,236,221,.9) 9px 18px)}
+  /* paperclip on alternating cards */
+  .project:nth-child(3)::after,.project:nth-child(5)::after,.skill-group:nth-child(2)::after{
+    content:"";position:absolute;top:-16px;right:22px;width:26px;height:26px;z-index:3;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234a2c1a' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48'/%3E%3C/svg%3E") center/contain no-repeat;
+    transform:rotate(24deg);opacity:.75;
+  }
+  .project .idx{
+    position:absolute;top:16px;right:22px;
+    font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:600;font-size:1.7rem;color:rgba(74,44,26,.32);
+  }
+  .project .kicker{font-size:.76rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--brown-2)}
+  .project h3{
+    margin:8px 0 0;padding-right:44px;
+    font-family:"Cormorant Garamond","Noto Serif TC",serif;font-weight:600;
+    font-size:1.72rem;line-height:1.18;color:var(--brown-deep);
+  }
+  .project h3 a{text-decoration:none}
+  .project h3 a:hover{font-style:italic}
+  .project p{margin:12px 0 0;color:var(--brown-2);font-size:.99rem}
+  .project ul{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:7px;color:var(--brown-2);font-size:.97rem}
+  .project ul li{padding-left:20px;position:relative}
+  .project ul li::before{content:"✦";position:absolute;left:0;top:0;font-size:.72em;color:var(--brown-3)}
+  .tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}
+  .tags span{
+    font-size:.82rem;font-weight:500;color:var(--brown);
+    background:rgba(255,253,247,.62);border:1px solid rgba(74,44,26,.18);
+    padding:4px 12px;border-radius:999px;
+  }
+  .visit{
+    margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:7px;text-decoration:none;
+    font-weight:600;font-size:.95rem;color:var(--brown);border:1.5px solid var(--brown);
+    padding:10px 20px;border-radius:999px;min-height:44px;white-space:nowrap;background:transparent;
+    transition:background .15s ease,color .15s ease,transform .15s ease;
+  }
+  .project .tags + .visit,.project > .visit{margin-top:22px}
+  .visit:hover{background:var(--brown);color:var(--cream);transform:rotate(-.8deg)}
+  .visit svg{width:15px;height:15px}
+  .visit.pending{border-style:dashed;border-color:var(--brown-3);color:var(--brown-2);cursor:default}
+  .visit.pending:hover{background:transparent;color:var(--brown-2);transform:none}
+  /* AI video card : still frame with a play button, opens the popup below */
+  .video-thumb{
+    position:relative;display:block;margin-top:20px;line-height:0;text-decoration:none;
+    border:8px solid var(--paper);box-shadow:0 12px 26px rgba(74,44,26,.20);
+    transform:rotate(-.6deg);background:#1a100a;
+  }
+  .video-thumb img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+  .video-thumb .play-badge{
+    position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+    width:62px;height:62px;border-radius:50%;
+    background:rgba(74,44,26,.88);border:2px solid var(--cream);color:var(--cream);
+    display:flex;align-items:center;justify-content:center;
+    transition:background .15s ease;
+  }
+  .video-thumb:hover .play-badge,.video-thumb:focus-visible .play-badge{background:var(--brown-deep)}
+  .video-thumb .play-badge svg{width:24px;height:24px;margin-left:3px}
+  .video-thumb .duration{
+    position:absolute;right:10px;bottom:10px;line-height:1.4;
+    font-size:.8rem;font-weight:600;color:var(--cream);
+    background:rgba(43,24,12,.78);padding:2px 10px;border-radius:999px;
+  }
+  /* AI short videos in one card : two side by side, the story film full width below */
+  .video-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:20px}
+  .video-item{display:block;text-decoration:none;color:inherit;min-width:0}
+  .video-item .video-thumb{margin-top:0;border-width:6px}
+  .video-item:nth-child(2) .video-thumb{transform:rotate(.6deg)}
+  .video-item.video-wide{grid-column:1 / -1}
+  .video-item.video-wide .video-thumb{transform:rotate(-.4deg)}
+  .video-item.video-wide .video-thumb .play-badge{width:58px;height:58px}
+  .video-item.video-wide .video-thumb .play-badge svg{width:23px;height:23px}
+  .video-item.video-wide .video-thumb .duration{right:10px;bottom:10px;font-size:.8rem;padding:2px 10px}
+  .video-sub{display:block;margin:5px 0 0 34px;color:var(--brown-2);font-size:.92rem;line-height:1.5}
+  .video-item .video-thumb .play-badge{width:46px;height:46px}
+  .video-item .video-thumb .play-badge svg{width:18px;height:18px}
+  .video-item .video-thumb .duration{right:7px;bottom:7px;font-size:.74rem;padding:1px 8px}
+  .video-caption{
+    display:flex;align-items:baseline;gap:8px;margin-top:11px;
+    font-weight:600;font-size:.96rem;line-height:1.35;color:var(--brown-deep);
+  }
+  .video-caption .n{
+    flex:none;font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:600;
+    font-size:1.05rem;color:var(--brown-3);
+  }
+  .video-item:hover .video-caption .t,.video-item:focus-visible .video-caption .t{font-style:italic;text-decoration:underline;text-decoration-color:var(--blue);text-underline-offset:3px}
+  @media (max-width:460px){.video-grid{gap:12px}.video-caption{font-size:.88rem}.video-item .video-thumb .play-badge{width:38px;height:38px}}
+  /* graduation project screenshots : two polaroid stills, click to enlarge */
+  .shot-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:20px}
+  .shot-item{display:block;text-decoration:none;color:inherit;min-width:0}
+  .shot-thumb{
+    display:block;line-height:0;border:6px solid var(--paper);background:#fff;
+    box-shadow:0 12px 26px rgba(74,44,26,.20);transform:rotate(-.6deg);
+  }
+  .shot-item:nth-child(2) .shot-thumb{transform:rotate(.6deg)}
+  .shot-thumb img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:center top}
+  .shot-caption{
+    display:flex;align-items:baseline;gap:8px;margin-top:11px;
+    font-weight:600;font-size:.96rem;line-height:1.35;color:var(--brown-deep);
+  }
+  .shot-caption .n{
+    flex:none;font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:600;
+    font-size:1.05rem;color:var(--brown-3);
+  }
+  .shot-item:hover .shot-caption .t,.shot-item:focus-visible .shot-caption .t{font-style:italic;text-decoration:underline;text-decoration-color:var(--blue);text-underline-offset:3px}
+  .shot-hint{margin:12px 0 0;color:var(--brown-3);font-size:.92rem;font-style:italic;font-family:"Cormorant Garamond","Noto Serif TC",serif;font-size:1.05rem}
+  @media (max-width:460px){.shot-grid{gap:12px}.shot-caption{font-size:.88rem}}
+  /* featured project : deep brown panel, like the reference dark section */
+  .project.featured{
+    grid-column:1 / -1;background:var(--brown-deep);color:var(--cream);
+    transform:rotate(-.35deg);padding:40px 42px 36px;
+  }
+  @media (max-width:560px){.project.featured{padding:32px 24px 28px}.project{padding:30px 24px 26px}}
+  .project.featured::before{background:repeating-linear-gradient(45deg,rgba(240,214,150,.85) 0 9px,rgba(247,236,192,.85) 9px 18px)}
+  .project.featured .idx{color:rgba(250,245,236,.4)}
+  .project.featured .kicker{color:var(--blue)}
+  .project.featured h3{color:var(--cream);font-size:2.05rem}
+  .project.featured p{color:#e8d9c4;max-width:46rem}
+  .project.featured .tags span{background:rgba(250,245,236,.12);border-color:rgba(250,245,236,.3);color:var(--cream)}
+  .project.featured .visit{border-color:var(--cream);color:var(--cream)}
+  .project.featured .visit:hover{background:var(--cream);color:var(--brown-deep)}
+
+  /* ---------- posters : deep brown band ---------- */
+  #posters{
+    background:var(--brown-deep);
+    box-shadow:0 0 0 100vmax var(--brown-deep);
+    clip-path:inset(0 -100vmax);
+    margin-top:84px;padding:74px 0 78px;
+  }
+  #posters .sec-head .no{color:var(--beige-2)}
+  #posters .sec-head .no::before,#posters .sec-head .no::after{background:rgba(250,245,236,.35)}
+  #posters .sec-head h2{color:var(--cream)}
+  #posters .sec-sub{color:#e8d9c4}
+  #posters .filters button{border-color:rgba(250,245,236,.55);color:var(--cream)}
+  #posters .filters button:hover{background:rgba(183,211,234,.25)}
+  #posters .filters button[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:var(--brown-deep)}
+  .brand-filters{margin-bottom:24px}
+  .carousel{position:relative;max-width:940px;margin:0 auto}
+  .carousel-viewport{
+    display:flex;gap:18px;overflow-x:auto;overflow-y:hidden;
+    scroll-snap-type:x mandatory;scroll-behavior:smooth;
+    -webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;
+    scrollbar-width:none;cursor:grab;padding-top:16px;margin-top:-16px;
+  }
+  .carousel-viewport::-webkit-scrollbar{display:none}
+  .carousel-viewport.dragging{scroll-snap-type:none;scroll-behavior:auto;cursor:grabbing}
+  .carousel-viewport:focus-visible{outline:2.5px solid var(--blue);outline-offset:4px}
+  @media (prefers-reduced-motion: reduce){.carousel-viewport{scroll-behavior:auto}}
+  .poster-card{
+    position:relative;margin:0;background:var(--paper);border-radius:var(--radius);
+    box-shadow:0 16px 36px rgba(0,0,0,.28);
+    display:flex;flex-direction:row;align-items:stretch;
+    flex:0 0 100%;min-width:0;max-width:100%;
+    scroll-snap-align:start;scroll-snap-stop:always;
+  }
+  .poster-card::before{top:-13px;left:50%;transform:translateX(-50%) rotate(-2deg)}
+  .poster-card[hidden]{display:none!important}
+  .poster-card > a{display:block;line-height:0;min-width:0;flex:0 0 54%;padding:12px 0 12px 12px}
+  .poster-card img{
+    display:block;width:100%;max-width:100%;height:100%;aspect-ratio:1/1;object-fit:cover;
+    background:var(--cream-2);-webkit-user-drag:none;user-select:none;
+  }
+  .poster-card figcaption{padding:36px 38px;display:flex;flex-direction:column;justify-content:center;min-width:0}
+  .poster-card .brand-line{font-size:.78rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--brown-3)}
+  .poster-card h3{
+    margin:9px 0 0;font-family:"Cormorant Garamond","Noto Serif TC",serif;font-weight:600;
+    font-size:1.66rem;line-height:1.22;color:var(--brown-deep);
+  }
+  .poster-card p{margin:13px 0 0;color:var(--brown-2);font-size:.99rem}
+  .poster-card .view-full{
+    display:inline-flex;align-items:center;gap:6px;margin-top:20px;font-weight:600;
+    font-size:.95rem;color:var(--brown);text-decoration:none;line-height:1.4;align-self:flex-start;
+    border-bottom:1.5px solid var(--blue);
+  }
+  .poster-card .view-full:hover{font-style:italic}
+  .poster-card .view-full svg{width:14px;height:14px;flex:none}
+  @media (max-width:720px){
+    .poster-card{flex-direction:column}
+    .poster-card > a{flex:none;padding:12px 12px 0}
+    .poster-card img{height:auto}
+    .poster-card figcaption{padding:20px 22px 24px;justify-content:flex-start}
+    .poster-card h3{font-size:1.4rem}
+  }
+
+  /* grouped series : four posters shown as one set (cat-and-dog, whisky pairing) */
+  .poster-card.poster-set > .set-grid{
+    flex:0 0 56%;min-width:0;width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:12px 0 12px 12px;
+  }
+  .set-thumb{position:relative;display:block;min-width:0;line-height:0;overflow:hidden;background:var(--cream-2)}
+  .set-thumb img{height:auto}
+  .set-thumb .set-no{
+    position:absolute;top:8px;left:8px;line-height:1.4;z-index:2;
+    font-size:.78rem;font-weight:700;letter-spacing:.08em;color:var(--cream);
+    background:rgba(74,44,26,.88);padding:2px 10px;border-radius:999px;
+  }
+  .set-thumb:hover img,.set-thumb:focus-visible img{opacity:.92}
+  .poster-set .set-list{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:9px;color:var(--brown-2);font-size:.97rem}
+  .poster-set .set-list li{display:flex;gap:10px;align-items:baseline}
+  .poster-set .set-list .n{
+    flex:none;width:26px;height:26px;border-radius:50%;background:var(--blue-soft);color:var(--brown-deep);
+    display:inline-flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:700;transform:translateY(4px);
+  }
+  .poster-set .set-hint{margin-top:18px;font-size:.92rem;color:var(--brown-3);font-style:italic;font-family:"Cormorant Garamond","Noto Serif TC",serif;font-size:1.05rem}
+  @media (max-width:720px){
+    .poster-card.poster-set > .set-grid{flex:none;padding:12px 12px 0;gap:8px}
+  }
+  .carousel-controls{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:22px}
+  .carousel-arrow{
+    width:48px;height:48px;flex:none;border-radius:50%;border:1.5px solid rgba(250,245,236,.55);
+    background:transparent;color:var(--cream);display:inline-flex;align-items:center;justify-content:center;
+    transition:background .15s ease,color .15s ease,opacity .15s ease;
+  }
+  .carousel-arrow svg{width:20px;height:20px}
+  .carousel-arrow:hover{background:var(--blue);color:var(--brown-deep)}
+  .carousel-arrow:disabled{opacity:.35;cursor:default}
+  .carousel-arrow:disabled:hover{background:transparent;color:var(--cream)}
+  .carousel-dots{display:flex;align-items:center;gap:2px;flex-wrap:wrap;justify-content:center}
+  .carousel-dot{width:26px;height:32px;border:0;background:transparent;padding:0;display:inline-flex;align-items:center;justify-content:center}
+  .carousel-dot::after{content:"";width:9px;height:9px;border-radius:999px;background:rgba(250,245,236,.35);transition:width .2s ease,background .2s ease}
+  .carousel-dot:hover::after{background:rgba(250,245,236,.7)}
+  .carousel-dot.active::after{width:26px;background:var(--blue)}
+  .carousel-counter{font-size:.92rem;font-weight:600;color:#e8d9c4;min-width:44px;text-align:center;font-variant-numeric:tabular-nums}
+
+  /* ---------- poster lightbox ---------- */
+  .lightbox{
+    position:fixed;inset:0;z-index:60;background:rgba(43,24,12,.94);
+    display:flex;align-items:center;justify-content:center;gap:10px;
+    padding:24px 18px calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  }
+  .lightbox[hidden]{display:none!important}
+  .lightbox-figure{margin:0;max-width:min(92vw,860px);text-align:center;min-width:0}
+  .lightbox-figure img{
+    display:block;margin:0 auto;max-width:100%;max-height:78vh;width:auto;height:auto;
+    border:10px solid var(--paper);box-shadow:0 24px 60px rgba(0,0,0,.45);transform:rotate(-.6deg);
+  }
+  .lightbox-figure figcaption{
+    margin-top:18px;color:var(--cream);font-family:"Cormorant Garamond","Noto Serif TC",serif;
+    font-style:italic;font-weight:500;font-size:1.18rem;line-height:1.45;
+  }
+  .lightbox-close,.lightbox-nav{
+    flex:none;width:48px;height:48px;border-radius:50%;
+    border:1.5px solid rgba(250,245,236,.45);background:rgba(250,245,236,.08);color:var(--cream);
+    display:inline-flex;align-items:center;justify-content:center;
+  }
+  .lightbox-close svg,.lightbox-nav svg{width:20px;height:20px}
+  .lightbox-close:hover,.lightbox-nav:hover{background:var(--blue);color:var(--brown-deep)}
+  .lightbox-nav:disabled{opacity:.3;cursor:default}
+  .lightbox-close{position:absolute;top:max(18px,env(safe-area-inset-top,0px));right:18px}
+  @media (max-width:640px){
+    .lightbox{gap:0;padding-left:10px;padding-right:10px}
+    .lightbox-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:44px;height:44px;background:rgba(43,24,12,.55)}
+    .lightbox-prev{left:8px}
+    .lightbox-next{right:8px}
+    .lightbox-figure{max-width:94vw}
+    .lightbox-figure img{max-height:74vh;border-width:7px}
+  }
+
+  /* ---------- AI video popup : small polaroid-style box, no page jump ---------- */
+  .video-modal{
+    position:fixed;inset:0;z-index:70;background:rgba(43,24,12,.92);
+    display:flex;align-items:center;justify-content:center;
+    padding:24px 18px calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  }
+  .video-modal[hidden]{display:none!important}
+  .video-box{
+    position:relative;width:min(92vw,760px);background:var(--paper);
+    padding:16px 16px 12px;box-shadow:0 24px 60px rgba(0,0,0,.45);
+    transform:rotate(-.5deg);animation:video-pop .22s ease;
+  }
+  .video-box::before{
+    content:"";position:absolute;z-index:3;pointer-events:none;top:-14px;left:50%;
+    width:104px;height:28px;transform:translateX(-50%) rotate(-3deg);
+    background:repeating-linear-gradient(45deg,rgba(167,201,230,.80) 0 9px,rgba(205,227,244,.80) 9px 18px);
+    clip-path:polygon(3% 6%,97% 0,100% 48%,96% 100%,2% 94%,0 52%);
+    box-shadow:0 2px 5px rgba(74,44,26,.12);
+  }
+  @keyframes video-pop{from{opacity:0;transform:rotate(-.5deg) scale(.96)}to{opacity:1;transform:rotate(-.5deg) scale(1)}}
+  .video-head{display:flex;align-items:center;gap:14px;padding:2px 2px 12px}
+  .video-title{
+    font-family:"Cormorant Garamond","Noto Serif TC",serif;font-style:italic;font-weight:600;
+    font-size:1.3rem;line-height:1.25;color:var(--brown-deep);min-width:0;
+  }
+  .video-close{
+    margin-left:auto;flex:none;width:42px;height:42px;border-radius:50%;
+    border:1.5px solid rgba(74,44,26,.45);background:transparent;color:var(--brown);
+    display:inline-flex;align-items:center;justify-content:center;
+    transition:background .15s ease,color .15s ease;
+  }
+  .video-close svg{width:18px;height:18px}
+  .video-close:hover{background:var(--brown);color:var(--cream)}
+  .video-box video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#1a100a}
+  /* the Duoduo film is 1:1 : narrower box so the whole square fits the screen */
+  .video-box.is-square{width:min(92vw,540px,calc(100vh - 200px));width:min(92vw,540px,calc(100dvh - 200px))}
+  .video-box.is-square video{aspect-ratio:1/1}
+  .video-note{margin:10px 2px 2px;color:var(--brown-2);font-size:.92rem;text-align:center}
+  @media (max-width:560px){
+    .video-modal{padding-left:12px;padding-right:12px}
+    .video-box{width:100%;padding:12px 12px 10px}
+    .video-title{font-size:1.12rem}
+  }
+
+
+  /* ---------- original character : Duoduo ---------- */
+  .character-top{
+    display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.45fr);
+    gap:44px;align-items:center;margin-top:8px;
+  }
+  @media (max-width:860px){
+    .character-top{display:flex;flex-direction:column;align-items:stretch;gap:34px}
+    .character-sheet{order:-1}
+  }
+  .character-intro h3{
+    margin:0;font-family:"Cormorant Garamond","Noto Serif TC",serif;font-style:italic;font-weight:600;
+    font-size:2.05rem;line-height:1.15;color:var(--brown-deep);
+  }
+  .character-intro p{margin:14px 0 0;color:var(--brown-2);font-size:1rem}
+  .character-facts{margin:22px 0 0;padding:0;list-style:none;display:grid;gap:0}
+  .character-facts li{
+    display:grid;grid-template-columns:118px minmax(0,1fr);gap:6px 16px;
+    padding:10px 0;border-bottom:1px dashed var(--line);font-size:.97rem;
+  }
+  .character-facts li:first-child{border-top:1px dashed var(--line)}
+  .character-facts .fact-k{
+    font-weight:600;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--brown-3);padding-top:3px;
+  }
+  .character-facts .fact-v{color:var(--brown)}
+  @media (max-width:460px){.character-facts li{grid-template-columns:96px minmax(0,1fr)}}
+  .character-sheet,.character-card{
+    position:relative;margin:0;background:var(--paper);
+    border:1px solid rgba(163,128,95,.35);box-shadow:var(--shadow);
+  }
+  .character-sheet{padding:14px 14px 4px;transform:rotate(.7deg)}
+  .character-sheet::before,.character-card::before{
+    content:"";position:absolute;z-index:3;pointer-events:none;
+    width:104px;height:28px;top:-14px;left:50%;
+    transform:translateX(-50%) rotate(-3deg);
+    background:repeating-linear-gradient(45deg,rgba(167,201,230,.80) 0 9px,rgba(205,227,244,.80) 9px 18px);
+    clip-path:polygon(3% 6%,97% 0,100% 48%,96% 100%,2% 94%,0 52%);
+    box-shadow:0 2px 5px rgba(74,44,26,.12);
+  }
+  .character-sheet img{
+    display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;
+    object-position:center;background:#fff;
+  }
+  .character-sheet figcaption,.character-card figcaption{padding:16px 8px 16px}
+  .character-sheet figcaption h3,.character-card figcaption h3{
+    margin:0;font-family:"Cormorant Garamond","Noto Serif TC",serif;font-weight:600;
+    font-size:1.42rem;line-height:1.22;color:var(--brown-deep);
+  }
+  .character-sheet figcaption p,.character-card figcaption p{
+    margin:8px 0 0;color:var(--brown-2);font-size:.97rem;
+  }
+  .character-states{
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 26px;margin-top:44px;
+  }
+  @media (max-width:820px){
+    .character-states{grid-template-columns:1fr;max-width:430px;margin-left:auto;margin-right:auto}
+  }
+  .character-card{padding:12px 12px 2px}
+  .character-card:nth-child(1){background:var(--blue-card);transform:rotate(-1deg)}
+  .character-card:nth-child(2){background:var(--yellow);transform:rotate(.9deg)}
+  .character-card:nth-child(2)::before{
+    background:repeating-linear-gradient(45deg,rgba(240,214,150,.85) 0 9px,rgba(247,236,192,.85) 9px 18px);
+    transform:translateX(-50%) rotate(3deg);
+  }
+  .character-card:nth-child(3){background:var(--blush);transform:rotate(-.8deg)}
+  .character-card img{
+    display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;background:#fff;
+  }
+
+  /* ---------- experience : light-blue stripes, stamp-edged letter ---------- */
+  #experience{
+    background:repeating-linear-gradient(90deg,var(--blue-soft) 0 26px,#e9f2fa 26px 52px);
+    box-shadow:0 0 0 100vmax var(--blue-soft);
+    clip-path:inset(0 -100vmax);
+    padding:74px 0 80px;
+  }
+  .two-col{
+    display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:48px;
+    background:var(--paper);border:1px solid rgba(163,128,95,.4);
+    outline:1.5px dashed var(--brown-3);outline-offset:-13px;
+    padding:44px 46px;box-shadow:var(--shadow);transform:rotate(-.3deg);
+  }
+  @media (max-width:860px){.two-col{grid-template-columns:1fr;gap:10px;padding:36px 30px}}
+  @media (max-width:560px){.two-col{padding:30px 22px;outline-offset:-9px}}
+  .timeline{display:grid;gap:0;align-content:start}
+  .entry{padding:20px 0;border-bottom:1px dashed var(--line);display:grid;grid-template-columns:148px minmax(0,1fr);gap:8px 24px}
+  .entry:first-child{padding-top:2px}
+  .entry:last-child{border-bottom:0}
+  @media (max-width:560px){.entry{grid-template-columns:1fr;gap:4px}}
+  .entry .when{
+    font-family:"Cormorant Garamond","Noto Serif TC",serif;font-style:italic;font-weight:600;
+    font-size:1.06rem;color:#5b7fa6;padding-top:2px;
+  }
+  .entry h3{margin:0;font-family:"Cormorant Garamond","Noto Serif TC",serif;font-weight:600;font-size:1.42rem;line-height:1.22;color:var(--brown-deep)}
+  .entry h3 a{text-decoration:none;border-bottom:2px solid var(--blue)}
+  .entry h3 a:hover{font-style:italic}
+  .entry .where{color:var(--brown-3);font-weight:500;font-size:.93rem;margin-top:2px}
+  .entry p{margin:8px 0 0;color:var(--brown-2);font-size:.97rem}
+
+  /* ---------- skills : pastel cards ---------- */
+  .skill-groups{display:grid;grid-template-columns:repeat(2,1fr);gap:30px 26px;margin-top:8px}
+  @media (max-width:720px){.skill-groups{grid-template-columns:1fr}}
+  .skill-group{
+    position:relative;border-radius:var(--radius);padding:32px 30px 28px;
+    border:1px solid rgba(74,44,26,.09);box-shadow:0 12px 28px rgba(74,44,26,.10);
+  }
+  .skill-group::before{top:-13px;left:28px;transform:rotate(-4deg);width:88px;height:24px}
+  .skill-group:nth-child(1){background:var(--beige);transform:rotate(-.7deg)}
+  .skill-group:nth-child(2){background:var(--blue-card);transform:rotate(.7deg)}
+  .skill-group:nth-child(2)::before{display:none}
+  .skill-group:nth-child(3){background:var(--yellow);transform:rotate(.6deg)}
+  .skill-group:nth-child(3)::before{background:repeating-linear-gradient(45deg,rgba(233,220,195,.9) 0 9px,rgba(244,236,221,.9) 9px 18px);left:auto;right:30px;transform:rotate(4deg)}
+  .skill-group:nth-child(4){background:var(--blush);transform:rotate(-.6deg)}
+  .skill-group h3{
+    margin:0 0 8px;font-family:"Cormorant Garamond","Noto Serif TC",serif;font-style:italic;font-weight:600;
+    font-size:1.58rem;color:var(--brown-deep);display:flex;align-items:center;gap:12px;
+  }
+  .skill-group h3 .glyph{
+    width:38px;height:38px;border-radius:50%;background:rgba(255,253,247,.7);color:var(--brown);
+    display:inline-flex;align-items:center;justify-content:center;flex:none;font-style:normal;
+    border:1px dashed var(--brown-3);
+  }
+  .skill-group h3 .glyph svg{width:18px;height:18px}
+  .skill-group p{margin:0;color:var(--brown-2);font-size:.98rem}
+  .skill-group .tags{margin-top:16px}
+
+  /* ---------- footer ---------- */
+  footer{margin-top:84px;border-top:1px solid var(--line);padding:48px 0 48px;text-align:center}
+  .foot{display:flex;flex-direction:column;align-items:center;gap:22px}
+  .foot .big{font-family:"Parisienne",cursive;font-size:2.7rem;line-height:1.1;color:var(--brown-deep)}
+  .foot .big .zh{font-family:"Noto Serif TC",serif;font-size:1.35rem;font-weight:700;letter-spacing:.12em}
+  .foot p{margin:8px auto 0;color:var(--brown-2);font-size:.98rem;max-width:36rem}
+  .foot-links{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+  .foot-links a,.foot-links button{
+    display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;font-size:.93rem;
+    border:1.5px solid rgba(74,44,26,.4);background:transparent;padding:10px 18px;border-radius:999px;min-height:44px;color:var(--brown);
+    transition:background .15s ease,transform .15s ease;
+  }
+  .foot-links a:nth-child(odd):hover,.foot-links button:nth-child(odd):hover{background:var(--blue-soft);transform:rotate(-.8deg)}
+  .foot-links a:nth-child(even):hover,.foot-links button:nth-child(even):hover{background:var(--yellow);transform:rotate(.8deg)}
+  .foot-links svg{width:16px;height:16px}
+  .colophon{
+    margin-top:36px;color:var(--brown-3);font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;
+    display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:center;
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#top" aria-label="Liang Xi (Lamsy) — home">
+      <svg class="paw" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 13.2c2.9 0 5.6 2.2 5.6 4.7 0 1.6-1.2 2.6-2.9 2.6-1 0-1.7-.4-2.7-.4s-1.7.4-2.7.4c-1.7 0-2.9-1-2.9-2.6 0-2.5 2.7-4.7 5.6-4.7ZM6.1 8.4c1 .2 1.6 1.4 1.3 2.7-.3 1.3-1.3 2.2-2.3 2-1-.2-1.6-1.4-1.3-2.7.3-1.3 1.3-2.2 2.3-2Zm11.8 0c1-.2 2 .7 2.3 2 .3 1.3-.3 2.5-1.3 2.7-1 .2-2-.7-2.3-2-.3-1.3.3-2.5 1.3-2.7ZM9.3 3.6c1.1.1 1.9 1.3 1.8 2.7-.1 1.4-1 2.5-2.1 2.4-1.1-.1-1.9-1.3-1.8-2.7.1-1.4 1-2.5 2.1-2.4Zm5.4 0c1.1-.1 2 1 2.1 2.4.1 1.4-.7 2.6-1.8 2.7-1.1.1-2-1-2.1-2.4-.1-1.4.7-2.6 1.8-2.7Z"/></svg>
+      <span>Liang Xi (Lamsy) <small>梁希</small></span>
+    </a>
+    <nav class="topnav" aria-label="Sections">
+      <a class="navlink" href="#work" data-en="Work" data-zh="作品">Work</a>
+      <a class="navlink" href="#posters" data-en="Posters" data-zh="海報">Posters</a>
+      <a class="navlink" href="#character" data-en="Character" data-zh="角色">Character</a>
+      <a class="navlink" href="#experience" data-en="Experience" data-zh="經歷">Experience</a>
+      <a class="navlink" href="#skills" data-en="Skills" data-zh="技能">Skills</a>
+      <div class="lang" role="group" aria-label="Language / 語言">
+        <button type="button" id="lang-en" aria-pressed="true">EN</button>
+        <button type="button" id="lang-zh" aria-pressed="false">繁體</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="top" class="wrap">
+
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow"><span class="dot"></span><span data-en="Shenzhen and Hong Kong · Open to opportunities" data-zh="深圳和香港 · 正在尋找新機會">Shenzhen and Hong Kong · Open to opportunities</span></span>
+        <h1>Liang Xi (Lamsy)<br /><span class="zh">梁希</span> <span class="accent" data-en="builds with AI," data-zh="以 AI 做事，">builds with AI,</span><br /><span data-en="delivers in person." data-zh="親力親為交付。">delivers in person.</span></h1>
+        <p class="role" data-en="AI Design Specialist · Project Coordination · Data Analytics" data-zh="AI 設計專員 · 項目協調 · 數據分析">AI Design Specialist · Project Coordination · Data Analytics</p>
+        <p class="summary"
+           data-en="I'm Liang Xi (Lamsy, 梁希) — bachelor's in Computer Science and a master's in Health Analytics and Management from Lingnan University, now an AI Design Specialist in pet e-commerce. I use AI to design, write copy, analyse data and build dashboards: in my current role I turned daily manual content for 4 brands into automated daily generation with a weekly quality check, coordinated 6+ factories across mainland China and Thailand, and delivered 3 pet exhibitions in Hong Kong, Bangkok and Guangzhou."
+           data-zh="我是梁希 Liang Xi (Lamsy)——計算機科學本科、嶺南大學健康分析與管理碩士，現職寵物電商 AI 設計專員。我用 AI 做設計、寫文案、分析數據、搭看板：在現職，我把 4 個品牌每日人手製作的內容，改成每日自動生成、每週一次質檢；協調內地與泰國 6 間以上工廠，並交付香港、曼谷、廣州 3 場寵物展覽。">I'm Liang Xi (Lamsy, 梁希) — bachelor's in Computer Science and a master's in Health Analytics and Management from Lingnan University, now an AI Design Specialist in pet e-commerce. I use AI to design, write copy, analyse data and build dashboards: in my current role I turned daily manual content for 4 brands into automated daily generation with a weekly quality check, coordinated 6+ factories across mainland China and Thailand, and delivered 3 pet exhibitions in Hong Kong, Bangkok and Guangzhou.</p>
+        <div class="meta-line" aria-label="About">
+          <span data-en="Shenzhen and Hong Kong" data-zh="深圳和香港">Shenzhen and Hong Kong</span>
+          <span data-en="Cantonese and Putonghua (native)" data-zh="粵語、普通話（母語）">Cantonese and Putonghua (native)</span>
+          <span data-en="English · IELTS 7.0" data-zh="英語 · IELTS 7.0">English · IELTS 7.0</span>
+          <span data-en="IANG valid to Sep 2027" data-zh="IANG 簽證至 2027 年 9 月">IANG valid to Sep 2027</span>
+        </div>
+        <div class="cta">
+          <a class="btn primary" href="https://cvfn6bfrd8-star.github.io/hk-rent-dashboard/" target="_blank" rel="noopener">
+            <span data-en="Live rental dashboard" data-zh="租房看板（已上線）">Live rental dashboard</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </a>
+          <button type="button" class="btn ghost" data-copy-email="liangxi1208@outlook.com" title="liangxi1208@outlook.com" aria-label="Email me — copy email address liangxi1208@outlook.com">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            <span class="copy-label" aria-live="polite" data-en="Email me" data-zh="電郵聯絡">Email me</span>
+          </button>
+          <a class="btn ghost" href="https://wa.me/85259578814" target="_blank" rel="noopener" aria-label="WhatsApp Me">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            <span>WhatsApp Me</span>
+          </a>
+        </div>
+      </div>
+
+      <figure class="portrait">
+        <img src="assets/asset-01-f7e42330afdd61c4.jpg" width="1200" height="1200" alt="Liang Xi (Lamsy) 梁希 — portrait in a dark suit" />
+        <figcaption>
+          <span class="p-name"><span class="zh">梁希</span> Liang Xi (Lamsy)</span>
+          <span class="p-role" data-en="AI Design Specialist<br />Shenzhen and Hong Kong" data-zh="AI 設計專員<br />深圳和香港">AI Design Specialist<br />Shenzhen and Hong Kong</span>
+        </figcaption>
+        <div class="stamp" aria-hidden="true"><div class="stamp-in">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 13.2c2.9 0 5.6 2.2 5.6 4.7 0 1.6-1.2 2.6-2.9 2.6-1 0-1.7-.4-2.7-.4s-1.7.4-2.7.4c-1.7 0-2.9-1-2.9-2.6 0-2.5 2.7-4.7 5.6-4.7ZM6.1 8.4c1 .2 1.6 1.4 1.3 2.7-.3 1.3-1.3 2.2-2.3 2-1-.2-1.6-1.4-1.3-2.7.3-1.3 1.3-2.2 2.3-2Zm11.8 0c1-.2 2 .7 2.3 2 .3 1.3-.3 2.5-1.3 2.7-1 .2-2-.7-2.3-2-.3-1.3.3-2.5 1.3-2.7ZM9.3 3.6c1.1.1 1.9 1.3 1.8 2.7-.1 1.4-1 2.5-2.1 2.4-1.1-.1-1.9-1.3-1.8-2.7.1-1.4 1-2.5 2.1-2.4Zm5.4 0c1.1-.1 2 1 2.1 2.4.1 1.4-.7 2.6-1.8 2.7-1.1.1-2-1-2.1-2.4-.1-1.4.7-2.6 1.8-2.7Z"/></svg>
+          <span class="stamp-txt">Lamsy</span>
+        </div></div>
+
+      </figure>
+    </div>
+
+    <div class="stats" aria-label="Highlights">
+      <div class="stat">
+        <div class="num">4<span class="unit"> brands</span></div>
+        <div class="lab" data-en="Content moved from daily manual work to automated daily generation + weekly quality check" data-zh="品牌內容由每日人手製作，改為每日自動生成＋每週質檢">Content moved from daily manual work to automated daily generation + weekly quality check</div>
+      </div>
+      <div class="stat">
+        <div class="num">6<span class="unit">+ factories</span></div>
+        <div class="lab" data-en="Coordinated across mainland China and Thailand — orders, production, shipment, inbound costs" data-zh="協調內地與泰國工廠——訂單、生產、出貨與入倉成本">Coordinated across mainland China and Thailand — orders, production, shipment, inbound costs</div>
+      </div>
+      <div class="stat">
+        <div class="num">3<span class="unit"> exhibitions</span></div>
+        <div class="lab" data-en="Hong Kong (B2C), Bangkok and Guangzhou (B2B) — nearly 100 qualified sales leads" data-zh="香港（B2C）、曼谷及廣州（B2B）——接近 100 個合格銷售線索">Hong Kong (B2C), Bangkok and Guangzhou (B2B) — nearly 100 qualified sales leads</div>
+      </div>
+      <div class="stat">
+        <div class="num">4,455<span class="unit"> listings</span></div>
+        <div class="lab" data-en="Hong Kong rentals across 82 districts, scraped, cleaned and visualised in a live dashboard" data-zh="香港租房盤源、覆蓋 82 區，抓取、清洗後做成已上線的數據看板">Hong Kong rentals across 82 districts, scraped, cleaned and visualised in a live dashboard</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="marquee" aria-hidden="true"><div class="marquee-track"><span data-en="AI design ✦ project coordination ✦ data analytics ✦ Shenzhen and Hong Kong ✦ " data-zh="AI 設計 ✦ 項目協調 ✦ 數據分析 ✦ 深圳和香港 ✦ ">AI design ✦ project coordination ✦ data analytics ✦ Shenzhen and Hong Kong ✦ </span><span data-en="AI design ✦ project coordination ✦ data analytics ✦ Shenzhen and Hong Kong ✦ " data-zh="AI 設計 ✦ 項目協調 ✦ 數據分析 ✦ 深圳和香港 ✦ ">AI design ✦ project coordination ✦ data analytics ✦ Shenzhen and Hong Kong ✦ </span><span data-en="AI design ✦ project coordination ✦ data analytics ✦ Shenzhen and Hong Kong ✦ " data-zh="AI 設計 ✦ 項目協調 ✦ 數據分析 ✦ 深圳和香港 ✦ ">AI design ✦ project coordination ✦ data analytics ✦ Shenzhen and Hong Kong ✦ </span><span data-en="AI design ✦ project coordination ✦ data analytics ✦ Shenzhen and Hong Kong ✦ " data-zh="AI 設計 ✦ 項目協調 ✦ 數據分析 ✦ 深圳和香港 ✦ ">AI design ✦ project coordination ✦ data analytics ✦ Shenzhen and Hong Kong ✦ </span><span data-en="AI design ✦ project coordination ✦ data analytics ✦ Shenzhen and Hong Kong ✦ " data-zh="AI 設計 ✦ 項目協調 ✦ 數據分析 ✦ 深圳和香港 ✦ ">AI design ✦ project coordination ✦ data analytics ✦ Shenzhen and Hong Kong ✦ </span><span data-en="AI design ✦ project coordination ✦ data analytics ✦ Shenzhen and Hong Kong ✦ " data-zh="AI 設計 ✦ 項目協調 ✦ 數據分析 ✦ 深圳和香港 ✦ ">AI design ✦ project coordination ✦ data analytics ✦ Shenzhen and Hong Kong ✦ </span></div></div>
+
+  <!-- ================= WORK ================= -->
+  <section id="work">
+    <div class="sec-head"><span class="no">01</span><h2 data-en="Selected work" data-zh="精選作品">Selected work</h2></div>
+    <p class="sec-sub" data-en="Live products first — everything with a Visit button opens the real thing. Filter by the direction you're hiring for." data-zh="已上線的產品排在前面——有「前往」按鈕的，點開就是真產品。可按你招聘的方向篩選。">Live products first — everything with a Visit button opens the real thing. Filter by the direction you're hiring for.</p>
+
+    <div class="filters" role="group" aria-label="Filter projects">
+      <button type="button" data-filter="all" aria-pressed="true" data-en="All work" data-zh="全部">All work</button>
+      <button type="button" data-filter="ai-data" aria-pressed="false" data-en="AI and data" data-zh="AI 與數據">AI and data</button>
+      <button type="button" data-filter="ops" aria-pressed="false" data-en="Coordination and operations" data-zh="協調與營運">Coordination and operations</button>
+      <button type="button" data-filter="design" aria-pressed="false" data-en="Design and motion" data-zh="設計與動態">Design and motion</button>
+    </div>
+
+    <div class="projects">
+
+      <article class="project featured" data-cat="ai-data">
+        <div class="idx">01</div>
+        <div>
+          <div class="kicker" data-en="Personal data product · Live" data-zh="個人數據產品 · 已上線">Personal data product · Live</div>
+          <h3><a href="https://cvfn6bfrd8-star.github.io/hk-rent-dashboard/" target="_blank" rel="noopener" data-en="Hong Kong Rental Market Dashboard" data-zh="香港租房市場數據看板">Hong Kong Rental Market Dashboard</a></h3>
+          <p data-en="Scraped, cleaned and analysed 4,455 rental listings across 82 Hong Kong districts (28Hse.com snapshot, June 2026), then built an interactive ECharts dashboard with region filtering and price comparison — so rent hunting starts from data, not guesswork."
+             data-zh="抓取、清洗並分析 4,455 條香港租房盤源、覆蓋 82 區（28Hse.com 2026 年 6 月快照），再以 ECharts 建成可互動的數據看板，支援地區篩選與價格比較——找房先看數據，不靠估。">Scraped, cleaned and analysed 4,455 rental listings across 82 Hong Kong districts (28Hse.com snapshot, June 2026), then built an interactive ECharts dashboard with region filtering and price comparison — so rent hunting starts from data, not guesswork.</p>
+          <div class="tags"><span>Python</span><span data-en="Web scraping" data-zh="網絡爬蟲">Web scraping</span><span data-en="Data cleaning" data-zh="數據清洗">Data cleaning</span><span>ECharts</span><span data-en="Live website" data-zh="已上線網站">Live website</span></div>
+        </div>
+        <a class="visit" href="https://cvfn6bfrd8-star.github.io/hk-rent-dashboard/" target="_blank" rel="noopener">
+          <span data-en="Visit dashboard" data-zh="前往看板">Visit dashboard</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+        </a>
+      </article>
+
+      <article class="project" data-cat="ai-data ops">
+        <div class="idx">02</div>
+        <div>
+          <div class="kicker" data-en="AI product · Pet industry" data-zh="AI 產品 · 寵物行業">AI product · Pet industry</div>
+          <h3><a href="https://buddylala.ai/en/" target="_blank" rel="noopener">Buddylala.ai</a></h3>
+          <p data-en="An AI account manager built for the pet industry, automating procurement, marketing, CRM and accounting for pet businesses. I work on the AI side in my current role — content pipelines, automation and keeping the systems behind it running."
+             data-zh="為寵物行業而設的 AI 客戶經理，自動化處理採購、營銷、CRM 與會計。我在現職負責 AI 相關工作——內容流水線、自動化，以及背後系統的日常運作。">An AI account manager built for the pet industry, automating procurement, marketing, CRM and accounting for pet businesses. I work on the AI side in my current role — content pipelines, automation and keeping the systems behind it running.</p>
+          <ul>
+            <li data-en="AI content pipelines for 4 brands: daily manual work → automated daily generation, weekly quality check" data-zh="4 個品牌 AI 內容流水線：由每日人手製作，改為每日自動生成、每週質檢">AI content pipelines for 4 brands: daily manual work → automated daily generation, weekly quality check</li>
+            <li data-en="Migrated company systems from Replit to GitHub with zero downtime, ending the ongoing subscription" data-zh="將公司系統由 Replit 遷移至 GitHub，零停機，並結束持續訂閱費用">Migrated company systems from Replit to GitHub with zero downtime, ending the ongoing subscription</li>
+          </ul>
+          <div class="tags"><span data-en="AI automation" data-zh="AI 自動化">AI automation</span><span>Muse</span><span>Gemini</span><span>Claude Code</span><span>Codex</span></div>
+        </div>
+        <a class="visit" href="https://buddylala.ai/en/" target="_blank" rel="noopener">
+          <span data-en="Visit Buddylala.ai" data-zh="前往 Buddylala.ai">Visit Buddylala.ai</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+        </a>
+      </article>
+
+      <article class="project" data-cat="ops ai-data">
+        <div class="idx">03</div>
+        <div>
+          <div class="kicker" data-en="Current role · Since Jul 2026" data-zh="現職 · 2026 年 7 月至今">Current role · Since Jul 2026</div>
+          <h3><a href="https://www.petchillhk.com" target="_blank" rel="noopener" data-en="Pet E-commerce — AI Design and Operations" data-zh="寵物電商 — AI 設計與營運">Pet E-commerce — AI Design and Operations</a></h3>
+          <p data-en="Hong Kong pet-supplies business where operations, e-commerce and AI meet in one role — factories, exhibitions, online stores and content, all tracked to numbers."
+             data-zh="香港寵物用品業務，營運、電商與 AI 集中在同一個崗位——工廠、展覽、網店與內容，全部以數字跟進。">Hong Kong pet-supplies business where operations, e-commerce and AI meet in one role — factories, exhibitions, online stores and content, all tracked to numbers.</p>
+          <ul>
+            <li data-en="Coordinated 6+ factories in mainland China and Thailand; standardised purchase-order specs and tracked production, restocking, shipment and inbound costs" data-zh="協調內地與泰國 6 間以上工廠，統一採購訂單規格，跟進生產、補貨、出貨與入倉成本">Coordinated 6+ factories in mainland China and Thailand; standardised purchase-order specs and tracked production, restocking, shipment and inbound costs</li>
+            <li data-en="Delivered 3 exhibitions — Hong Kong Cat Expo (B2C), PET Fair SEA in Bangkok and CIPS in Guangzhou (B2B) — qualifying nearly 100 sales leads" data-zh="交付 3 場展覽——香港貓迷博覽會（B2C）、曼谷 PET Fair SEA 與廣州 CIPS（B2B）——篩選出接近 100 個銷售線索">Delivered 3 exhibitions — Hong Kong Cat Expo (B2C), PET Fair SEA in Bangkok and CIPS in Guangzhou (B2B) — qualifying nearly 100 sales leads</li>
+            <li data-en="Restored real-time stock visibility across 3 HKTVmall stores; listings, pricing and returns" data-zh="恢復 3 間 HKTVmall 店舖的實時庫存顯示，負責上架、定價與退貨">Restored real-time stock visibility across 3 HKTVmall stores; listings, pricing and returns</li>
+            <li data-en="Supported Double 11 and Double 12 platform campaigns and Hills Facebook ads; followed up enquiries via WhatsApp and email" data-zh="協助雙十一、雙十二平台活動及 Hills Facebook 廣告，透過 WhatsApp 及電郵跟進查詢">Supported Double 11 and Double 12 platform campaigns and Hills Facebook ads; followed up enquiries via WhatsApp and email</li>
+          </ul>
+          <div class="tags"><span data-en="Procurement" data-zh="採購協調">Procurement</span><span data-en="Exhibitions B2B / B2C" data-zh="展覽 B2B／B2C">Exhibitions B2B / B2C</span><span>HKTVmall</span><span data-en="E-commerce ops" data-zh="電商營運">E-commerce ops</span></div>
+        </div>
+        <a class="visit" href="https://www.petchillhk.com" target="_blank" rel="noopener">
+          <span data-en="Visit company site" data-zh="前往公司網站">Visit company site</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+        </a>
+      </article>
+
+      <article class="project" data-cat="ai-data">
+        <div class="idx">04</div>
+        <div>
+          <div class="kicker" data-en="Undergraduate graduation project · GCU · Apr 2023" data-zh="本科畢業設計 · 廣州城市理工學院 · 2023 年 4 月">Undergraduate graduation project · GCU · Apr 2023</div>
+          <h3 data-en="Stray Animal Rescue Management Platform" data-zh="流浪動物救助管理平台">Stray Animal Rescue Management Platform</h3>
+          <p data-en="My undergraduate graduation project in Computer Science and Technology at Guangzhou City University of Technology, submitted in April 2023. A full-stack platform connecting people who find stray animals with adopters, donors and volunteers — the project closest to why I work in the pet industry today."
+             data-zh="我在廣州城市理工學院計算機科學與技術的本科畢業設計，2023 年 4 月提交。一個全棧平台，把發現流浪動物的人與領養者、捐贈者和義工連接起來——亦是最貼近我今天投身寵物行業初衷的一個項目。">My undergraduate graduation project in Computer Science and Technology at Guangzhou City University of Technology, submitted in April 2023. A full-stack platform connecting people who find stray animals with adopters, donors and volunteers — the project closest to why I work in the pet industry today.</p>
+          <ul>
+            <li data-en="Rescue listings and pet adoption, with photos and details for each animal" data-zh="救助信息與寵物領養，每隻動物都有照片和詳情">Rescue listings and pet adoption, with photos and details for each animal</li>
+            <li data-en="Charity donations, volunteer recruitment and sign-up" data-zh="愛心捐贈、義工招募與報名">Charity donations, volunteer recruitment and sign-up</li>
+            <li data-en="Community sharing, pet news, user centre and admin review" data-zh="社區分享、寵物資訊、用戶中心與管理員審核">Community sharing, pet news, user centre and admin review</li>
+          </ul>
+          <div class="shot-grid">
+            <a class="shot-item shot-open" href="assets/asset-02-a7c578ba581c4305.jpg" target="_blank" rel="noopener"
+               data-lb-en="Stray Animal Rescue Management Platform — home page, rescue listings"
+               data-lb-zh="流浪動物救助管理平台 — 首頁，救助信息展示"
+               aria-label="Enlarge the home page screenshot of the Stray Animal Rescue Management Platform">
+              <span class="shot-thumb">
+                <img src="assets/asset-02-a7c578ba581c4305.jpg" width="1159" height="632" loading="lazy"
+                     alt="Screenshot of the Stray Animal Rescue Management Platform home page, showing rescue listings with photos of dogs and cats waiting for help" />
+              </span>
+              <span class="shot-caption"><span class="n" aria-hidden="true">01</span><span class="t" data-en="Home — rescue listings" data-zh="首頁 — 救助信息展示">Home — rescue listings</span></span>
+            </a>
+            <a class="shot-item shot-open" href="assets/asset-03-bbe88bcda71a8bd9.jpg" target="_blank" rel="noopener"
+               data-lb-en="Stray Animal Rescue Management Platform — volunteer recruitment page"
+               data-lb-zh="流浪動物救助管理平台 — 義工招募頁"
+               aria-label="Enlarge the volunteer recruitment screenshot of the Stray Animal Rescue Management Platform">
+              <span class="shot-thumb">
+                <img src="assets/asset-03-bbe88bcda71a8bd9.jpg" width="1164" height="674" loading="lazy"
+                     alt="Screenshot of the volunteer recruitment page, showing volunteer activity cards with photos of rescue teams and shelter dogs" />
+              </span>
+              <span class="shot-caption"><span class="n" aria-hidden="true">02</span><span class="t" data-en="Volunteer recruitment" data-zh="義工招募頁">Volunteer recruitment</span></span>
+            </a>
+          </div>
+          <p class="shot-hint" data-en="Tap a screenshot to enlarge it." data-zh="點一下截圖可以放大看。">Tap a screenshot to enlarge it.</p>
+          <div class="tags"><span>Java</span><span>Spring Boot</span><span>Vue</span><span>MySQL</span></div>
+        </div>
+      </article>
+
+      <article class="project" data-cat="design">
+        <div class="idx">05</div>
+        <div>
+          <div class="kicker" data-en="Illustration · Published on WeChat" data-zh="插畫 · 已在微信上架">Illustration · Published on WeChat</div>
+          <h3><a href="https://sticker.weixin.qq.com/cgi-bin/mmemoticon-bin/emoticonview?oper=single&amp;t=shop/detail&amp;productid=aL2PCfwK/89qO7sF6/+I+UDhfwEjhec2ZNvdnLLJRd/Mmdzo2XAvONz/lLddwHDwUFensR7uZ4YoE9iHUVGbPuQUV+s4oBD26oaA4pg3IsJs=" target="_blank" rel="noopener" data-en="HELLO MEOW — WeChat Sticker Pack" data-zh="HELLO MEOW — 微信原創表情包">HELLO MEOW — WeChat Sticker Pack</a></h3>
+          <p data-en="An original sticker pack published on the WeChat sticker store under the artist name Lamsy. MEOW is a cat with a black circle around one eye — designed, produced and shipped end to end, and still the smallest product I've ever launched."
+             data-zh="以藝術家名 Lamsy 在微信表情商城上架的原創表情包。MEOW 是一隻一邊眼睛有黑色圈圈的貓咪——由設計、製作到上架一手完成，亦是我上架過最小的一個產品。">An original sticker pack published on the WeChat sticker store under the artist name Lamsy. MEOW is a cat with a black circle around one eye — designed, produced and shipped end to end, and still the smallest product I've ever launched.</p>
+          <div class="tags"><span data-en="Original illustration" data-zh="原創插畫">Original illustration</span><span data-en="Character design" data-zh="角色設計">Character design</span><span data-en="WeChat sticker store" data-zh="微信表情商城">WeChat sticker store</span></div>
+        </div>
+        <a class="visit" href="https://sticker.weixin.qq.com/cgi-bin/mmemoticon-bin/emoticonview?oper=single&amp;t=shop/detail&amp;productid=aL2PCfwK/89qO7sF6/+I+UDhfwEjhec2ZNvdnLLJRd/Mmdzo2XAvONz/lLddwHDwUFensR7uZ4YoE9iHUVGbPuQUV+s4oBD26oaA4pg3IsJs=" target="_blank" rel="noopener">
+          <span data-en="View stickers" data-zh="查看表情包">View stickers</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+        </a>
+      </article>
+
+      <article class="project" data-cat="design ai-data">
+        <div class="idx">06</div>
+        <div>
+          <div class="kicker" data-en="Motion · AI-assisted · 3 short videos" data-zh="動態 · AI 輔助創作 · 3 條短視頻">Motion · AI-assisted · 3 short videos</div>
+          <h3 data-en="AI Short Videos" data-zh="AI 短視頻">AI Short Videos</h3>
+          <p data-en="Three short videos made with AI assistance, in three very different registers: an everyday cat moment, a cinematic red robot standing in a ruined city under lightning, and a pixel-art story about Duoduo, a little black dog doing a master's at LU. Together they are my step from static design into motion — writing the prompt, shaping the scene and the mood, then editing it into seconds that hold."
+             data-zh="三條 AI 輔助創作的短視頻，三種完全不同的感覺：一條是日常的貓咪時刻，一條是電影感的紅色機械人站在閃電下的廢墟城市之中，還有一條像素風故事，講黑色小狗多多在 LU 讀碩士。這是我由靜態設計走向動態的一步——寫提示詞、塑造場景與氣氛，再剪成能留住人的短片。">Three short videos made with AI assistance, in three very different registers: an everyday cat moment, a cinematic red robot standing in a ruined city under lightning, and a pixel-art story about Duoduo, a little black dog doing a master's at LU. Together they are my step from static design into motion — writing the prompt, shaping the scene and the mood, then editing it into seconds that hold.</p>
+          <div class="video-grid">
+            <a class="video-item video-open" href="assets/asset-04-833562273a168604.mp4"
+               data-video="assets/asset-04-833562273a168604.mp4" data-poster="assets/asset-05-c5b523f269247c6b.jpg"
+               data-title-en="AI Short Video — Cat Eating Cat Food" data-title-zh="AI 短視頻 — 貓咪吃貓糧"
+               data-note-en="AI-assisted short video · 5 seconds · plays on loop" data-note-zh="AI 輔助創作短視頻 · 5 秒 · 循環播放"
+               aria-label="Play the cat AI short video in a popup">
+              <span class="video-thumb">
+                <img src="assets/asset-05-c5b523f269247c6b.jpg" width="1280" height="720" loading="lazy"
+                     alt="Still from the AI short video: an orange tabby cat stretching on a sofa beside cushions and a side table" />
+                <span class="play-badge" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg>
+                </span>
+                <span class="duration" aria-hidden="true">0:05</span>
+              </span>
+              <span class="video-caption"><span class="n" aria-hidden="true">01</span><span class="t" data-en="Cat Eating Cat Food" data-zh="貓咪吃貓糧">Cat Eating Cat Food</span></span>
+            </a>
+            <a class="video-item video-open" href="assets/asset-06-e866798bcdbe19b4.mp4"
+               data-video="assets/asset-06-e866798bcdbe19b4.mp4" data-poster="assets/asset-07-b19ba95b309ee392.jpg"
+               data-title-en="AI Short Video — Red Robot in the Ruined City" data-title-zh="AI 短視頻 — 廢墟城市中的紅色機械人"
+               data-note-en="AI-assisted short video · 5 seconds · plays on loop" data-note-zh="AI 輔助創作短視頻 · 5 秒 · 循環播放"
+               aria-label="Play the red robot AI short video in a popup">
+              <span class="video-thumb">
+                <img src="assets/asset-07-b19ba95b309ee392.jpg" width="1280" height="720" loading="lazy"
+                     alt="Still from the AI short video: a giant red robot standing in the middle of a ruined city street between damaged glass towers" />
+                <span class="play-badge" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg>
+                </span>
+                <span class="duration" aria-hidden="true">0:05</span>
+              </span>
+              <span class="video-caption"><span class="n" aria-hidden="true">02</span><span class="t" data-en="Red Robot in the Ruined City" data-zh="廢墟城市中的紅色機械人">Red Robot in the Ruined City</span></span>
+            </a>
+            <a class="video-item video-wide video-open" href="assets/asset-08-9d578130e43a513b.mp4"
+               data-video="assets/asset-08-9d578130e43a513b.mp4" data-poster="assets/asset-09-99e70ef0713e1f80.jpg"
+               data-title-en="AI Short Video — Duoduo Study in HK" data-title-zh="AI 短視頻 — 多多在香港讀書"
+               data-note-en="AI-assisted pixel-art story · 25 seconds · plays on loop" data-note-zh="AI 輔助創作像素風故事 · 25 秒 · 循環播放"
+               data-aspect="square"
+               aria-label="Play the Duoduo Study in HK AI short video in a popup">
+              <span class="video-thumb">
+                <img src="assets/asset-09-99e70ef0713e1f80.jpg" width="1280" height="1280" loading="lazy"
+                     alt="Still from the AI short video: pixel-art black dog Duoduo and two teammates pulling an all-nighter at laptops in the LU library, while a brown dog in the background looks at a laptop with a heart on screen" />
+                <span class="play-badge" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg>
+                </span>
+                <span class="duration" aria-hidden="true">0:25</span>
+              </span>
+              <span class="video-caption"><span class="n" aria-hidden="true">03</span><span class="t" data-en="Duoduo Study in HK" data-zh="多多在香港讀書">Duoduo Study in HK</span></span>
+              <span class="video-sub" data-en="Pixel-art Duoduo draws Team 3 in the random grouping, carries a free rider through a library all-nighter, lands the presentation, and ends with a photo with the teacher." data-zh="像素風多多隨機組隊抽到 Team 3，帶著 free rider 在圖書館熬夜趕工，presentation 完美結束，最後和老師合影。">Pixel-art Duoduo draws Team 3 in the random grouping, carries a free rider through a library all-nighter, lands the presentation, and ends with a photo with the teacher.</span>
+            </a>
+          </div>
+          <div class="tags"><span data-en="AI video generation" data-zh="AI 視頻生成">AI video generation</span><span data-en="Prompt writing" data-zh="提示詞撰寫">Prompt writing</span><span data-en="Video editing" data-zh="視頻剪輯">Video editing</span><span data-en="Motion design" data-zh="動態設計">Motion design</span><span data-en="Pixel art" data-zh="像素風">Pixel art</span><span data-en="Storytelling" data-zh="故事敘事">Storytelling</span></div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ================= WORK POSTERS ================= -->
+  <section id="posters">
+    <div class="sec-head"><span class="no">02</span><h2 data-en="Work posters" data-zh="工作海報">Work posters</h2></div>
+    <p class="sec-sub" data-en="Work posters made across three brands — swipe through them, filter by brand, or tap a poster to see it full size. The four cat-and-dog posters and the four whisky pairing posters are each one series, shown together as a set."
+       data-zh="工作期間為三個品牌製作的海報——左右滑動瀏覽、按品牌篩選，或點按海報查看大圖。貓狗那四張與威士忌配餐那四張各是一個系列，合併成一組展示。">Work posters made across three brands — swipe through them, filter by brand, or tap a poster to see it full size. The four cat-and-dog posters and the four whisky pairing posters are each one series, shown together as a set.</p>
+
+    <div class="filters brand-filters" role="group" aria-label="Filter posters by brand">
+      <button type="button" data-brand-filter="all" aria-pressed="true" data-en="All" data-zh="全部">All</button>
+      <button type="button" data-brand-filter="petchill" aria-pressed="false" data-en="PetChill" data-zh="PetChill">PetChill</button>
+      <button type="button" data-brand-filter="goldfully" aria-pressed="false" data-en="GOLDFULLY" data-zh="GOLDFULLY">GOLDFULLY</button>
+      <button type="button" data-brand-filter="whiskychill" aria-pressed="false" data-en="WhiskyChill" data-zh="WhiskyChill">WhiskyChill</button>
+    </div>
+
+    <div class="carousel" id="poster-carousel">
+      <div class="carousel-viewport" id="poster-viewport" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Work posters carousel">
+      <figure class="poster-card" data-brand="petchill">
+        <a href="assets/asset-10-a6be55378e79b1e9.jpg" target="_blank" rel="noopener" aria-label="View the PetChill cat food transition poster full size">
+          <img src="assets/asset-10-a6be55378e79b1e9.jpg" width="1024" height="1024" loading="lazy"
+               alt="PetChill poster: a fluffy white cat standing on its hind legs beside a bowl of cat food, headline in Cantonese asking how to switch cat food without upsetting the stomach, presenting the 7-day transition method, with the PetChill logo" />
+        </a>
+        <figcaption>
+          <div class="brand-line">PetChill</div>
+          <h3 data-en="Switching cat food without the upset stomach — the 7-day transition" data-zh="貓咪換糧點換先唔肚瀉？7 日過渡法">Switching cat food without the upset stomach — the 7-day transition</h3>
+          <p data-en="Educational poster: a Cantonese headline pet owners actually ask, answered with the 7-day transition method — calendar, measuring cup and food bowl carry the story."
+             data-zh="教育海報：以主人真正會問的粵語標題切入，用 7 日過渡法作答——日曆、量杯與糧碗把故事講完。">Educational poster: a Cantonese headline pet owners actually ask, answered with the 7-day transition method — calendar, measuring cup and food bowl carry the story.</p>
+          <a class="view-full" href="assets/asset-10-a6be55378e79b1e9.jpg" target="_blank" rel="noopener">
+            <span data-en="View full size" data-zh="查看大圖">View full size</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </a>
+        </figcaption>
+      </figure>
+
+      <figure class="poster-card" data-brand="petchill">
+        <a href="assets/asset-11-6ef62d1c2d40c705.jpg" target="_blank" rel="noopener" aria-label="View the PetChill winter cat changes poster full size">
+          <img src="assets/asset-11-6ef62d1c2d40c705.jpg" width="1024" height="1024" loading="lazy"
+               alt="PetChill poster: a Bengal cat with leopard-like spots sitting on a knitted blanket beside a checked cushion, a mug and a ball of yarn, headline in Cantonese asking whether cats get lazy as the weather turns cold, presenting 3 winter changes, with the PetChill logo" />
+        </a>
+        <figcaption>
+          <div class="brand-line">PetChill</div>
+          <h3 data-en="Cat getting lazy as it turns cold? 3 winter changes" data-zh="天氣轉涼貓咪變懶？冬季 3 個變化">Cat getting lazy as it turns cold? 3 winter changes</h3>
+          <p data-en="Seasonal-care poster: a warm orange palette, blanket, mug and yarn set the winter scene while the headline names the change owners notice first — a lazier cat."
+             data-zh="季節護理海報：暖橙色調、毛毯、熱飲與毛線營造冬日氛圍，標題點出主人最先察覺的變化——貓咪變懶了。">Seasonal-care poster: a warm orange palette, blanket, mug and yarn set the winter scene while the headline names the change owners notice first — a lazier cat.</p>
+          <a class="view-full" href="assets/asset-11-6ef62d1c2d40c705.jpg" target="_blank" rel="noopener">
+            <span data-en="View full size" data-zh="查看大圖">View full size</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </a>
+        </figcaption>
+      </figure>
+
+      <figure class="poster-card" data-brand="petchill">
+        <a href="assets/asset-12-a6e174c1640576b5.jpg" target="_blank" rel="noopener" aria-label="View the PetChill laser pointer poster full size">
+          <img src="assets/asset-12-a6e174c1640576b5.jpg" width="1024" height="1024" loading="lazy"
+               alt="PetChill poster: a grey-and-white long-haired cat pouncing towards a red laser dot, with a laser pointer, feather wand, toy mouse and treat ball around it, headline in Cantonese asking why laser pointers should not be played with every day because never catching it causes frustration, with the PetChill logo" />
+        </a>
+        <figcaption>
+          <div class="brand-line">PetChill</div>
+          <h3 data-en="Why laser pointers shouldn't be an everyday game — never catching it frustrates" data-zh="激光筆點解唔應該成日玩？捉唔到會挫折">Why laser pointers shouldn't be an everyday game — never catching it frustrates</h3>
+          <p data-en="Behaviour poster: the pouncing cat and red dot show the chase, while the feather wand, toy mouse and treat ball point to play a cat can actually finish."
+             data-zh="行為海報：撲向紅點的貓咪呈現追逐一刻，羽毛棒、玩具老鼠與漏食球則指向貓咪真正捉得到的玩法。">Behaviour poster: the pouncing cat and red dot show the chase, while the feather wand, toy mouse and treat ball point to play a cat can actually finish.</p>
+          <a class="view-full" href="assets/asset-12-a6e174c1640576b5.jpg" target="_blank" rel="noopener">
+            <span data-en="View full size" data-zh="查看大圖">View full size</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </a>
+        </figcaption>
+      </figure>
+
+      <figure class="poster-card" data-brand="petchill">
+        <a href="assets/asset-13-1455bd19ed160c13.jpg" target="_blank" rel="noopener" aria-label="View the PetChill cat grief signs poster full size">
+          <img src="assets/asset-13-1455bd19ed160c13.jpg" width="1024" height="1024" loading="lazy"
+               alt="PetChill poster: a golden cat sitting in a soft purple bed beside a ball of yarn, a plush fish and a heart-shaped cushion, headline in Cantonese asking whether cats feel sad too, presenting 4 warning signs after a companion passes away, with the PetChill logo" />
+        </a>
+        <figcaption>
+          <div class="brand-line">PetChill</div>
+          <h3 data-en="Cats grieve too — 4 warning signs after losing a companion" data-zh="貓咪都會傷心？同伴離世後 4 個警號">Cats grieve too — 4 warning signs after losing a companion</h3>
+          <p data-en="Emotional-care poster: a soft purple palette and a quiet, wide-eyed cat carry a sensitive topic — grief after a companion dies — in a tone owners can share."
+             data-zh="情感護理海報：柔和的紫色調與安靜睜大眼睛的貓咪，承載同伴離世後傷心這個敏感話題，語氣溫和、易於分享。">Emotional-care poster: a soft purple palette and a quiet, wide-eyed cat carry a sensitive topic — grief after a companion dies — in a tone owners can share.</p>
+          <a class="view-full" href="assets/asset-13-1455bd19ed160c13.jpg" target="_blank" rel="noopener">
+            <span data-en="View full size" data-zh="查看大圖">View full size</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </a>
+        </figcaption>
+      </figure>
+
+      <figure class="poster-card poster-set" data-brand="petchill">
+        <div class="set-grid">
+          <a class="set-thumb" href="assets/asset-14-667e3ad4ea4250dc.jpg" target="_blank" rel="noopener" aria-label="View poster 1 of 4 in the PetChill cat and dog series full size: 5-step first meeting guide"
+             data-lb-en="PetChill · Cat-and-dog series 1 / 4 — Cats and dogs meeting for the first time: a 5-step guide from rivals to family"
+             data-lb-zh="PetChill · 貓狗系列 1 / 4 — 貓狗首次見面 5 步適應指南：天敵變家人">
+            <span class="set-no">01</span>
+            <img src="assets/asset-14-667e3ad4ea4250dc.jpg" width="1024" height="1024" loading="lazy"
+                 alt="PetChill poster 1 of 4 in the cat-and-dog series: a calico cat standing on its hind legs facing a seated golden retriever in a living room, with a pet carrier, cat tree and leash stickers around them, headline in Chinese presenting a 5-step adaptation guide for a cat and dog meeting for the first time, from rivals to family, with the PetChill logo at bottom left" />
+          </a>
+          <a class="set-thumb" href="assets/asset-15-e0b13bcffc9cd64b.jpg" target="_blank" rel="noopener" aria-label="View poster 2 of 4 in the PetChill cat and dog series full size: three key points for the meeting"
+             data-lb-en="PetChill · Cat-and-dog series 2 / 4 — Three key points: separate zones, swap scents, leashed first hello"
+             data-lb-zh="PetChill · 貓狗系列 2 / 4 — 見面 3 重點：分區準備、交換氣味、牽繩初見">
+            <span class="set-no">02</span>
+            <img src="assets/asset-15-e0b13bcffc9cd64b.jpg" width="1024" height="1024" loading="lazy"
+                 alt="PetChill poster 2 of 4 in the cat-and-dog series: a calico cat crouching low and looking up beside three labelled points in Chinese — prepare separate zones, exchange scents, and a leashed first meeting — with a pet carrier and leash stickers, headline reading three key points for the meeting, with the PetChill logo at bottom left" />
+          </a>
+          <a class="set-thumb" href="assets/asset-16-816db20424785645.jpg" target="_blank" rel="noopener" aria-label="View poster 3 of 4 in the PetChill cat and dog series full size: the right way and wrong way to meet"
+             data-lb-en="PetChill · Cat-and-dog series 3 / 4 — How to meet the right way: leash, retreat and gradual time vs. forced and trapped"
+             data-lb-zh="PetChill · 貓狗系列 3 / 4 — 點見面先啱？牽繩初見 vs 強迫互動">
+            <span class="set-no">03</span>
+            <img src="assets/asset-16-816db20424785645.jpg" width="1024" height="1024" loading="lazy"
+                 alt="PetChill poster 3 of 4 in the cat-and-dog series: a split comparison with a relaxed calico cat on the green tick side listing a leashed first meeting, a high retreat and gradually longer sessions, and the same cat hiding in a corner on the purple cross side listing meeting as soon as the door opens, forced interaction and nowhere to escape, headline in Cantonese asking how to meet the right way, with the PetChill logo at bottom left" />
+          </a>
+          <a class="set-thumb" href="assets/asset-17-eb484d6a28b5dabe.jpg" target="_blank" rel="noopener" aria-label="View poster 4 of 4 in the PetChill cat and dog series full size: from rivals to family"
+             data-lb-en="PetChill · Cat-and-dog series 4 / 4 — From rivals to family: leave a retreat, separate resources, take it slow"
+             data-lb-zh="PetChill · 貓狗系列 4 / 4 — 天敵變家人：留退路、分資源、慢慢來">
+            <span class="set-no">04</span>
+            <img src="assets/asset-17-eb484d6a28b5dabe.jpg" width="1024" height="1024" loading="lazy"
+                 alt="PetChill poster 4 of 4 in the cat-and-dog series: a calico cat stretching beside a golden retriever lying with its head on the floor, the two resting close together, headline in Chinese reading from rivals to family above three labels — leave a retreat, separate resources, take it slowly — with the hashtags PetChillHK and cat-and-dog cohabitation and the PetChill logo at bottom left" />
+          </a>
+        </div>
+        <figcaption>
+          <div class="brand-line" data-en="PetChill · Series of 4" data-zh="PetChill · 一組 4 張">PetChill · Series of 4</div>
+          <h3 data-en="Cat-and-dog series — from rivals to family" data-zh="貓狗首次見面系列：天敵變家人">Cat-and-dog series — from rivals to family</h3>
+          <p data-en="One series in four posters, told in order with the same calico cat and golden retriever: the 5-step guide, the 3 key points, the right and wrong way to meet, and the family ending."
+             data-zh="一個系列、共四張海報，用同一隻三花貓和金毛犬按順序講完：5 步指南、見面 3 重點、點見面先啱，最後天敵變家人。">One series in four posters, told in order with the same calico cat and golden retriever: the 5-step guide, the 3 key points, the right and wrong way to meet, and the family ending.</p>
+          <ol class="set-list">
+            <li><span class="n">1</span><span data-en="5-step first-meeting guide" data-zh="貓狗首次見面 5 步適應指南">5-step first-meeting guide</span></li>
+            <li><span class="n">2</span><span data-en="3 key points — zones, scents, leashed hello" data-zh="見面 3 重點：分區、交換氣味、牽繩初見">3 key points — zones, scents, leashed hello</span></li>
+            <li><span class="n">3</span><span data-en="The right way vs. the wrong way" data-zh="點見面先啱？對錯對比">The right way vs. the wrong way</span></li>
+            <li><span class="n">4</span><span data-en="From rivals to family — retreat, resources, slow" data-zh="天敵變家人：留退路、分資源、慢慢來">From rivals to family — retreat, resources, slow</span></li>
+          </ol>
+          <div class="set-hint" data-en="Tap any of the four to see it full size, then browse the set with the arrows." data-zh="點按任意一張查看大圖，再用箭頭翻看整組。">Tap any of the four to see it full size, then browse the set with the arrows.</div>
+        </figcaption>
+      </figure>
+
+      <figure class="poster-card" data-brand="goldfully">
+        <a href="assets/asset-18-c541df567c401270.jpg" target="_blank" rel="noopener" aria-label="View the Goldfully sleep and immunity poster full size">
+          <img src="assets/asset-18-c541df567c401270.jpg" width="1024" height="1024" loading="lazy"
+               alt="Goldfully poster: a tired woman in pyjamas sitting up in bed holding her forehead, headline in Cantonese asking whether you are always getting sick and stating that sleeping under 6 hours really does lower immunity, with the Goldfully bedding logo at bottom right" />
+        </a>
+        <figcaption>
+          <div class="brand-line">Goldfully 金寶麗寢室用品</div>
+          <h3 data-en="Always getting sick? Sleeping under 6 hours really does lower immunity" data-zh="成日病？睡少過 6 小時抵抗力真係會跌">Always getting sick? Sleeping under 6 hours really does lower immunity</h3>
+          <p data-en="Sleep-health poster for Goldfully bedding: a tired woman sitting up in bed, a research-backed claim about sleeping under six hours, and a “why?” hook into the next slide."
+             data-zh="為 Goldfully 金寶麗寢室用品製作的睡眠健康海報：疲倦女子坐在床上，以研究數據說明睡少過 6 小時的影響，再以「點解？」引導看下一頁。">Sleep-health poster for Goldfully bedding: a tired woman sitting up in bed, a research-backed claim about sleeping under six hours, and a “why?” hook into the next slide.</p>
+          <a class="view-full" href="assets/asset-18-c541df567c401270.jpg" target="_blank" rel="noopener">
+            <span data-en="View full size" data-zh="查看大圖">View full size</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </a>
+        </figcaption>
+      </figure>
+
+      <figure class="poster-card" data-brand="goldfully">
+        <a href="assets/asset-19-8b73377f4ffd4fec.jpg" target="_blank" rel="noopener" aria-label="View the Goldfully humidity and air-conditioning poster full size">
+          <img src="assets/asset-19-8b73377f4ffd4fec.jpg" width="1024" height="1024" loading="lazy"
+               alt="Goldfully poster: a split layout with a wall air-conditioner and bedroom window on the left and a checklist on the right comparing adjusting humidity with only switching on the air-conditioning, headline in Cantonese saying to check humidity first and not rely on air-conditioning, with the Goldfully bedding logo" />
+        </a>
+        <figcaption>
+          <div class="brand-line">Goldfully 金寶麗寢室用品</div>
+          <h3 data-en="Adjust humidity vs. air-con only — check humidity first" data-zh="調濕度 vs 只開冷氣：睇濕度先，唔好靠冷氣">Adjust humidity vs. air-con only — check humidity first</h3>
+          <p data-en="Bedroom-comfort poster for Goldfully: air-conditioner and window on one side, a tick-and-cross checklist on the other, ending with a self-check — “how many of these are you?”"
+             data-zh="為 Goldfully 金寶麗製作的睡房舒適海報：一邊是冷氣機與睡房窗，另一邊是對錯清單，最後以「你中幾多項？」邀請讀者自我檢查。">Bedroom-comfort poster for Goldfully: air-conditioner and window on one side, a tick-and-cross checklist on the other, ending with a self-check — “how many of these are you?”</p>
+          <a class="view-full" href="assets/asset-19-8b73377f4ffd4fec.jpg" target="_blank" rel="noopener">
+            <span data-en="View full size" data-zh="查看大圖">View full size</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </a>
+        </figcaption>
+      </figure>
+
+      <figure class="poster-card" data-brand="goldfully">
+        <a href="assets/asset-20-841ad66bd1661116.jpg" target="_blank" rel="noopener" aria-label="View the Goldfully back pain and bed rest poster full size">
+          <img src="assets/asset-20-841ad66bd1661116.jpg" width="1024" height="1024" loading="lazy"
+               alt="Goldfully poster: a woman sitting on the edge of a bed holding her lower back in pain, headline in Cantonese asking whether back pain means sleeping on a hard board bed and stating that bed rest for back pain is a common myth, with the Goldfully bedding logo at bottom right" />
+        </a>
+        <figcaption>
+          <div class="brand-line">Goldfully 金寶麗寢室用品</div>
+          <h3 data-en="Back pain — must you sleep on a hard board? Bed rest is a common myth" data-zh="腰痛，一定要睡硬板床？腰痛要臥床其實係常見誤區">Back pain — must you sleep on a hard board? Bed rest is a common myth</h3>
+          <p data-en="Myth-busting poster for Goldfully: a woman clutching her back on the edge of the bed, research on why longer bed rest can hurt more, and a “why is that?” hook to keep reading."
+             data-zh="為 Goldfully 金寶麗製作的破除迷思海報：女子坐在床邊按著腰，以研究說明臥床太久反而更痛，再以「點解會咁？」引導繼續看下去。">Myth-busting poster for Goldfully: a woman clutching her back on the edge of the bed, research on why longer bed rest can hurt more, and a “why is that?” hook to keep reading.</p>
+          <a class="view-full" href="assets/asset-20-841ad66bd1661116.jpg" target="_blank" rel="noopener">
+            <span data-en="View full size" data-zh="查看大圖">View full size</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </a>
+        </figcaption>
+      </figure>
+
+      <figure class="poster-card" data-brand="whiskychill">
+        <a href="assets/asset-21-c43f202d01535d21.jpg" target="_blank" rel="noopener" aria-label="View the WhiskyChill barley shochu introduction poster full size">
+          <img src="assets/asset-21-c43f202d01535d21.jpg" width="1024" height="1024" loading="lazy"
+               alt="WhiskyChill poster: golden wheat ears beside a clear glass bottle of shochu, a small ceramic cup and a dark ceramic flask on a deep purple cloth, headline in Chinese introducing barley shochu and saying rice rationing brought it into being, with the WhiskyChill logo at the bottom" />
+        </a>
+        <figcaption>
+          <div class="brand-line">WhiskyChill</div>
+          <h3 data-en="An introduction to barley shochu — born from rice rationing" data-zh="麥燒酎入門：米管制逼出嚟">An introduction to barley shochu — born from rice rationing</h3>
+          <p data-en="Drinks-education poster for WhiskyChill: wheat ears, a clear shochu bottle and a ceramic cup under a bold headline, telling how rice rationing pushed barley shochu into being."
+             data-zh="為 WhiskyChill 製作的酒類教育海報：麥穗、清澈的燒酎酒瓶與陶杯，配上醒目標題，講米管制如何逼出麥燒酎。">Drinks-education poster for WhiskyChill: wheat ears, a clear shochu bottle and a ceramic cup under a bold headline, telling how rice rationing pushed barley shochu into being.</p>
+          <a class="view-full" href="assets/asset-21-c43f202d01535d21.jpg" target="_blank" rel="noopener">
+            <span data-en="View full size" data-zh="查看大圖">View full size</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </a>
+        </figcaption>
+      </figure>
+
+      <figure class="poster-card poster-set" data-brand="whiskychill">
+        <div class="set-grid">
+          <a class="set-thumb" href="assets/asset-22-ff91b04f8fc3b3fe.jpg" target="_blank" rel="noopener" aria-label="View poster 1 of 4 in the WhiskyChill whisky pairing series full size: 5 rules for pairing whisky with food"
+             data-lb-en="WhiskyChill · Whisky pairing series 1 / 4 — 5 rules for pairing whisky with food: one glass lifts the whole meal"
+             data-lb-zh="WhiskyChill · 威士忌配餐系列 1 / 4 — 威士忌配餐 5 大法則：一杯酒升級成餐飯">
+            <span class="set-no">01</span>
+            <img src="assets/asset-22-ff91b04f8fc3b3fe.jpg" width="1024" height="1024" loading="lazy"
+                 alt="WhiskyChill poster 1 of 4 in the whisky pairing series: a hand holding a tulip glass of amber whisky in front of sliced grilled steak, asparagus and tomatoes on a wooden board, headline in Chinese presenting 5 rules for pairing whisky with food and saying one glass lifts the whole meal, in a torn-paper vintage style with the WhiskyChill logo at the bottom" />
+          </a>
+          <a class="set-thumb" href="assets/asset-23-13f6ed4451ea6c98.jpg" target="_blank" rel="noopener" aria-label="View poster 2 of 4 in the WhiskyChill whisky pairing series full size: pairing principles"
+             data-lb-en="WhiskyChill · Whisky pairing series 2 / 4 — Pairing principles: match intensity, complement flavour, balance contrast"
+             data-lb-zh="WhiskyChill · 威士忌配餐系列 2 / 4 — 配對要訣：濃度對等、風味互補、對比平衡">
+            <span class="set-no">02</span>
+            <img src="assets/asset-23-13f6ed4451ea6c98.jpg" width="1024" height="1024" loading="lazy"
+                 alt="WhiskyChill poster 2 of 4 in the whisky pairing series: three torn-paper strips on a deep green background listing the pairing principles in Chinese — match intensity beside a cut-crystal whisky glass, complement flavour beside a bowl of glowing charcoal, and balance contrast beside a lemon half — with the WhiskyChill logo at the bottom" />
+          </a>
+          <a class="set-thumb" href="assets/asset-24-579afe789957c581.jpg" target="_blank" rel="noopener" aria-label="View poster 3 of 4 in the WhiskyChill whisky pairing series full size: the pairing do list and do-not list"
+             data-lb-en="WhiskyChill · Whisky pairing series 3 / 4 — The pairing do list and do-not list: peated whisky with sashimi and sweet wine with dessert are out, peated whisky with charcoal grill and sherry cask with cheese are in"
+             data-lb-zh="WhiskyChill · 威士忌配餐系列 3 / 4 — 紅黑榜：泥煤配刺身、甜酒配甜品唔啱，泥煤配炭燒、雪莉配芝士先啱">
+            <span class="set-no">03</span>
+            <img src="assets/asset-24-579afe789957c581.jpg" width="1024" height="1024" loading="lazy"
+                 alt="WhiskyChill poster 3 of 4 in the whisky pairing series: a tulip glass of whisky beside a wooden barrel, blue cheese and grapes, headline in Chinese reading the red and black list with pairing do and do-not guidance in English, red crosses beside peated whisky with sashimi and sweet wine with dessert, green ticks beside peated whisky with charcoal grill and sherry cask with cheese, with the WhiskyChill logo at the bottom" />
+          </a>
+          <a class="set-thumb" href="assets/asset-25-8c7fc3e9c8a0bcc5.jpg" target="_blank" rel="noopener" aria-label="View poster 4 of 4 in the WhiskyChill whisky pairing series full size: pair it right and lift the whole meal"
+             data-lb-en="WhiskyChill · Whisky pairing series 4 / 4 — Pair it right, lift the whole meal: full guide in bio"
+             data-lb-zh="WhiskyChill · 威士忌配餐系列 4 / 4 — 配對得啱，成餐升級：完整指南喺 bio">
+            <span class="set-no">04</span>
+            <img src="assets/asset-25-8c7fc3e9c8a0bcc5.jpg" width="1024" height="1024" loading="lazy"
+                 alt="WhiskyChill poster 4 of 4 in the whisky pairing series: two whisky bottles and two poured glasses on a wooden table between a cheese board and a plate of grilled steak, headline in Cantonese saying pair it right and the whole meal is lifted, with a note that the full guide is in the bio at www.whiskychillhk.com/blog and the WhiskyChill logo at the bottom" />
+          </a>
+        </div>
+        <figcaption>
+          <div class="brand-line" data-en="WhiskyChill · Series of 4" data-zh="WhiskyChill · 一組 4 張">WhiskyChill · Series of 4</div>
+          <h3 data-en="Whisky pairing series — one glass lifts the whole meal" data-zh="威士忌配餐系列：一杯酒升級成餐飯">Whisky pairing series — one glass lifts the whole meal</h3>
+          <p data-en="One WhiskyChill series in four posters, in a torn-paper vintage style: the 5 pairing rules, the pairing principles, the do list and do-not list, and the full-guide ending."
+             data-zh="WhiskyChill 的一個系列、共四張海報，撕紙復古風格按順序講完：配餐 5 大法則、配對要訣、紅黑榜，最後引導看完整指南。">One WhiskyChill series in four posters, in a torn-paper vintage style: the 5 pairing rules, the pairing principles, the do list and do-not list, and the full-guide ending.</p>
+          <ol class="set-list">
+            <li><span class="n">1</span><span data-en="5 rules for pairing whisky with food" data-zh="威士忌配餐 5 大法則">5 rules for pairing whisky with food</span></li>
+            <li><span class="n">2</span><span data-en="Pairing principles — intensity, flavour, contrast" data-zh="配對要訣：濃度對等、風味互補、對比平衡">Pairing principles — intensity, flavour, contrast</span></li>
+            <li><span class="n">3</span><span data-en="The pairing do list and do-not list" data-zh="紅黑榜：配對宜忌">The pairing do list and do-not list</span></li>
+            <li><span class="n">4</span><span data-en="Pair it right, lift the whole meal — full guide in bio" data-zh="配對得啱，成餐升級：完整指南喺 bio">Pair it right, lift the whole meal — full guide in bio</span></li>
+          </ol>
+          <div class="set-hint" data-en="Tap any of the four to see it full size, then browse the set with the arrows." data-zh="點按任意一張查看大圖，再用箭頭翻看整組。">Tap any of the four to see it full size, then browse the set with the arrows.</div>
+        </figcaption>
+      </figure>
+      </div>
+      <div class="carousel-controls">
+        <button type="button" class="carousel-arrow" id="poster-prev" aria-label="Previous poster">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5.5-6.5 6.5 6.5 6.5"/></svg>
+        </button>
+        <div class="carousel-dots" id="poster-dots"></div>
+        <span class="carousel-counter" id="poster-counter" aria-live="polite">1 / 10</span>
+        <button type="button" class="carousel-arrow" id="poster-next" aria-label="Next poster">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 5.5 6.5 6.5-6.5 6.5"/></svg>
+        </button>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- enlarged view, shared by posters and project screenshots : kept outside the clipped poster band so it can open from anywhere -->
+    <div class="lightbox" id="poster-lightbox" hidden role="dialog" aria-modal="true" aria-label="Poster enlarged view">
+      <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close enlarged view">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+      <button type="button" class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Previous poster">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5.5-6.5 6.5 6.5 6.5"/></svg>
+      </button>
+      <figure class="lightbox-figure">
+        <img id="lightbox-img" alt="" />
+        <figcaption id="lightbox-caption"></figcaption>
+      </figure>
+      <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Next poster">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 5.5 6.5 6.5-6.5 6.5"/></svg>
+      </button>
+    </div>
+
+  <!-- ================= ORIGINAL CHARACTER : DUODUO ================= -->
+  <section id="character">
+    <div class="sec-head"><span class="no">03</span><h2 data-en="Original character — Duoduo" data-zh="原創角色 — 多多">Original character — Duoduo</h2></div>
+    <p class="sec-sub" data-en="Duoduo is an original character I designed, based on my own dog — a black, medium-sized dog with brown eyes, drawn in pixel art and standing upright on two feet like a person. He is also the star of Duoduo Study in HK in the AI short videos above."
+       data-zh="多多是我設計的原創角色，以我自己的狗為原型——一隻黑色中型犬、棕色眼睛，以像素風繪製，像人一樣兩隻腳直立。他亦是上面 AI 短視頻《多多在香港讀書》的主角。">Duoduo is an original character I designed, based on my own dog — a black, medium-sized dog with brown eyes, drawn in pixel art and standing upright on two feet like a person. He is also the star of Duoduo Study in HK in the AI short videos above.</p>
+
+    <div class="character-top">
+      <div class="character-intro">
+        <h3 data-en="Meet Duoduo" data-zh="認識多多">Meet Duoduo</h3>
+        <p data-en="I designed Duoduo from my own dog, then built him into a character who can carry a story: first the three-view sheet to lock in his look, then his everyday states — happy, asleep and hard at work. The same design now runs through my pixel-art short videos."
+           data-zh="我以自己的狗為原型設計多多，再把他建成一個能承載故事的角色：先以三視圖定下造型，再畫出他的日常狀態——開心、睡覺與專心工作。同一套設計，現在亦貫穿我的像素風短視頻。">I designed Duoduo from my own dog, then built him into a character who can carry a story: first the three-view sheet to lock in his look, then his everyday states — happy, asleep and hard at work. The same design now runs through my pixel-art short videos.</p>
+        <ul class="character-facts">
+          <li>
+            <span class="fact-k" data-en="Prototype" data-zh="原型">Prototype</span>
+            <span class="fact-v" data-en="My own dog, Duoduo" data-zh="我自己的狗——多多">My own dog, Duoduo</span>
+          </li>
+          <li>
+            <span class="fact-k" data-en="Look" data-zh="造型">Look</span>
+            <span class="fact-v" data-en="Black coat, brown eyes, floppy ears, fluffy chest and a curled tail" data-zh="黑色毛髮、棕色眼睛、垂耳、蓬鬆胸毛與捲起的尾巴">Black coat, brown eyes, floppy ears, fluffy chest and a curled tail</span>
+          </li>
+          <li>
+            <span class="fact-k" data-en="Pose" data-zh="姿態">Pose</span>
+            <span class="fact-v" data-en="Upright on two feet, like a person" data-zh="像人一樣兩隻腳直立">Upright on two feet, like a person</span>
+          </li>
+          <li>
+            <span class="fact-k" data-en="Style" data-zh="風格">Style</span>
+            <span class="fact-v" data-en="Pixel art, original character design" data-zh="像素風，原創角色設計">Pixel art, original character design</span>
+          </li>
+        </ul>
+      </div>
+
+      <figure class="character-sheet">
+        <img src="assets/asset-26-cabe1a3349c3c381.png" width="1920" height="1920" loading="lazy"
+             alt="Duoduo character sheet in pixel art: front, side and back views of a black medium-sized dog with brown eyes, floppy ears and a curled tail, standing upright on two feet, labelled FRONT, SIDE and BACK" />
+        <figcaption>
+          <h3 data-en="Character sheet — front, side and back" data-zh="角色設定圖 — 正面、側面與背面">Character sheet — front, side and back</h3>
+          <p data-en="The three views lock in the silhouette first — floppy ears, fluffy chest and curled tail — so Duoduo stays recognisable from every angle and in every scene."
+             data-zh="先以三視圖定下輪廓——垂耳、蓬鬆胸毛與捲起的尾巴——讓多多在任何角度、任何場景都一眼認得出。">The three views lock in the silhouette first — floppy ears, fluffy chest and curled tail — so Duoduo stays recognisable from every angle and in every scene.</p>
+        </figcaption>
+      </figure>
+    </div>
+
+    <div class="character-states">
+      <figure class="character-card">
+        <img src="assets/asset-27-3543a50c273307d9.png" width="1600" height="1600" loading="lazy"
+             alt="Pixel-art Duoduo jumping up happily with his tongue out, brown eyes shining and his curled tail raised" />
+        <figcaption>
+          <h3 data-en="Happy Duoduo" data-zh="開心的多多">Happy Duoduo</h3>
+          <p data-en="Mid-jump with his tongue out — the expression that looks most like the real Duoduo."
+             data-zh="開心跳起、吐著舌頭——最像真實多多的一個表情。">Mid-jump with his tongue out — the expression that looks most like the real Duoduo.</p>
+        </figcaption>
+      </figure>
+
+      <figure class="character-card">
+        <img src="assets/asset-28-ce967ca56161dee5.png" width="1600" height="1600" loading="lazy"
+             alt="Pixel-art Duoduo curled up asleep on a beige cushion with his eyes closed" />
+        <figcaption>
+          <h3 data-en="Sleeping Duoduo" data-zh="睡覺的多多">Sleeping Duoduo</h3>
+          <p data-en="Curled up asleep on a beige cushion, after a long day of studying and working."
+             data-zh="蜷在米色墊子上睡著了——讀書和工作了一整天之後。">Curled up asleep on a beige cushion, after a long day of studying and working.</p>
+        </figcaption>
+      </figure>
+
+      <figure class="character-card">
+        <img src="assets/asset-29-956572c4a95e3d63.png" width="1600" height="1600" loading="lazy"
+             alt="Pixel-art Duoduo wearing headphones and working at a silver laptop, mouth closed and focused, with no tongue showing" />
+        <figcaption>
+          <h3 data-en="Working Duoduo" data-zh="工作的多多">Working Duoduo</h3>
+          <p data-en="Headphones on and mouth closed at a silver laptop — Duoduo in focused, working mode."
+             data-zh="戴上耳機、閉著嘴，用銀色手提電腦工作——專注模式的多多。">Headphones on and mouth closed at a silver laptop — Duoduo in focused, working mode.</p>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ================= EXPERIENCE + EDUCATION ================= -->
+  <section id="experience">
+    <div class="sec-head"><span class="no">04</span><h2 data-en="Experience and education" data-zh="經歷與學歷">Experience and education</h2></div>
+    <div class="two-col">
+      <div class="timeline">
+        <div class="entry">
+          <div class="when" data-en="Jul 2026 — Present" data-zh="2026 年 7 月至今">Jul 2026 — Present</div>
+          <div>
+            <h3><a href="https://www.petchillhk.com" target="_blank" rel="noopener" data-en="AI Design Specialist — PetChill" data-zh="AI 設計專員 — PetChill">AI Design Specialist — PetChill</a></h3>
+            <div class="where" data-en="Hong Kong · Pet industry, e-commerce and AI" data-zh="香港 · 寵物行業、電商與 AI">Hong Kong · Pet industry, e-commerce and AI</div>
+            <p data-en="AI content automation for 4 brands, factory and exhibition coordination, 3 HKTVmall stores, and the Buddylala.ai product — one role spanning operations and technology."
+               data-zh="4 個品牌 AI 內容自動化、工廠與展覽協調、3 間 HKTVmall 店舖，以及 Buddylala.ai 產品——一個崗位橫跨營運與技術。">AI content automation for 4 brands, factory and exhibition coordination, 3 HKTVmall stores, and the Buddylala.ai product — one role spanning operations and technology.</p>
+          </div>
+        </div>
+        <div class="entry">
+          <div class="when" data-en="Internship" data-zh="實習">Internship</div>
+          <div>
+            <h3 data-en="Project Intern — Forward Living" data-zh="項目實習生 — Forward Living">Project Intern — Forward Living</h3>
+            <p data-en="Project coordination and evaluation support — tracking milestones, aligning stakeholders and analysing project outcomes."
+               data-zh="項目協調與評估支援——跟進里程碑、對齊各方持份者，並分析項目成效。">Project coordination and evaluation support — tracking milestones, aligning stakeholders and analysing project outcomes.</p>
+          </div>
+        </div>
+        <div class="entry">
+          <div class="when" data-en="Research" data-zh="研究">Research</div>
+          <div>
+            <h3 data-en="PMS Research — 384 responses, SPSS" data-zh="PMS 研究——384 份問卷，SPSS 分析">PMS Research — 384 responses, SPSS</h3>
+            <p data-en="Designed the survey, collected 384 valid responses and ran the statistical analysis in SPSS."
+               data-zh="設計問卷、回收 384 份有效回覆，並以 SPSS 完成統計分析。">Designed the survey, collected 384 valid responses and ran the statistical analysis in SPSS.</p>
+          </div>
+        </div>
+        <div class="entry">
+          <div class="when" data-en="Published" data-zh="已上架">Published</div>
+          <div>
+            <h3><a href="https://sticker.weixin.qq.com/cgi-bin/mmemoticon-bin/emoticonview?oper=single&amp;t=shop/detail&amp;productid=aL2PCfwK/89qO7sF6/+I+UDhfwEjhec2ZNvdnLLJRd/Mmdzo2XAvONz/lLddwHDwUFensR7uZ4YoE9iHUVGbPuQUV+s4oBD26oaA4pg3IsJs=" target="_blank" rel="noopener" data-en="HELLO MEOW — Original WeChat Sticker Pack" data-zh="HELLO MEOW — 微信原創表情包">HELLO MEOW — Original WeChat Sticker Pack</a></h3>
+            <p data-en="Designed and published HELLO MEOW on the WeChat sticker store as artist Lamsy — a small product, shipped end to end."
+               data-zh="以藝術家名 Lamsy 設計並在微信表情商城上架 HELLO MEOW——一個小產品，由設計到上架一手完成。">Designed and published HELLO MEOW on the WeChat sticker store as artist Lamsy — a small product, shipped end to end.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline">
+        <div class="entry" style="grid-template-columns:1fr">
+          <div>
+            <div class="when" data-en="Sep 2024 — Nov 2025" data-zh="2024 年 9 月 — 2025 年 11 月">Sep 2024 — Nov 2025</div>
+            <h3 data-en="MSc Health Analytics and Management" data-zh="健康分析與管理碩士">MSc Health Analytics and Management</h3>
+            <div class="where" data-en="Lingnan University, Hong Kong · GPA 3.43 / 4.00" data-zh="香港嶺南大學 · GPA 3.43／4.00">Lingnan University, Hong Kong · GPA 3.43 / 4.00</div>
+            <p data-en="Data analytics, statistics and management for health and service industries."
+               data-zh="數據分析、統計與管理，應用於健康及服務行業。">Data analytics, statistics and management for health and service industries.</p>
+          </div>
+        </div>
+        <div class="entry" style="grid-template-columns:1fr">
+          <div>
+            <div class="when">2019 — 2023</div>
+            <h3 data-en="BSc Computer Science and Technology" data-zh="計算機科學與技術學士">BSc Computer Science and Technology</h3>
+            <div class="where" data-en="Guangzhou City University of Technology (GCU)" data-zh="廣州城市理工學院">Guangzhou City University of Technology (GCU)</div>
+            <p data-en="Software development foundations — Java, databases and systems — capped by my graduation project, the Stray Animal Rescue Management Platform."
+               data-zh="軟件開發基礎——Java、數據庫與系統——以畢業設計《流浪動物救助管理平台》作結。">Software development foundations — Java, databases and systems — capped by my graduation project, the Stray Animal Rescue Management Platform.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SKILLS ================= -->
+  <section id="skills">
+    <div class="sec-head"><span class="no">05</span><h2 data-en="Skills" data-zh="技能">Skills</h2></div>
+    <p class="sec-sub" data-en="Two directions, one toolkit: I can coordinate the operation and build the automation behind it." data-zh="兩個方向，一套工具：我既能協調營運，亦能建成背後的自動化。">Two directions, one toolkit: I can coordinate the operation and build the automation behind it.</p>
+    <div class="skill-groups">
+      <div class="skill-group">
+        <h3><span class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 4.6L18.5 9l-4.6 1.4L12 15l-1.9-4.6L5.5 9l4.6-1.4L12 3Z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8.8-2Z"/></svg></span><span data-en="AI and automation" data-zh="AI 與自動化">AI and automation</span></h3>
+        <p data-en="Building web apps and automating workflows with AI agents — the 4-brand content pipeline in my current role runs on this stack." data-zh="以 AI 代理建立網頁應用、自動化工作流——現職 4 個品牌的內容流水線正是以這套工具運作。">Building web apps and automating workflows with AI agents — the 4-brand content pipeline in my current role runs on this stack.</p>
+        <div class="tags"><span>Muse (Meta AI agent)</span><span>Gemini</span><span>Claude Code</span><span>Codex</span><span>ChatGPT</span></div>
+      </div>
+      <div class="skill-group">
+        <h3><span class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></span><span data-en="Data analytics" data-zh="數據分析">Data analytics</span></h3>
+        <p data-en="From raw listings to a dashboard people actually open: scraping, cleaning, analysis and visualisation." data-zh="由原始盤源到有人真正打開的看板：抓取、清洗、分析與可視化。">From raw listings to a dashboard people actually open: scraping, cleaning, analysis and visualisation.</p>
+        <div class="tags"><span>Python</span><span>SQL</span><span>SPSS</span><span>ECharts</span><span data-en="Web scraping" data-zh="網絡爬蟲">Web scraping</span></div>
+      </div>
+      <div class="skill-group">
+        <h3><span class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4"/></svg></span><span data-en="Development" data-zh="軟件開發">Development</span></h3>
+        <p data-en="Full-stack foundations from a computer science degree, kept current through shipped side products." data-zh="計算機學位的全棧基礎，並以已上線的個人產品保持手感。">Full-stack foundations from a computer science degree, kept current through shipped side products.</p>
+        <div class="tags"><span>Java</span><span>Spring Boot</span><span>MySQL</span><span>JavaScript</span></div>
+      </div>
+      <div class="skill-group">
+        <h3><span class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3 2.8-4.5 5.5-4.5S13.9 16 14.5 19M16 5.4a3.2 3.2 0 0 1 0 5.9M17.8 14.7c1.6.5 2.7 1.9 3.1 4.3"/></svg></span><span data-en="Coordination and operations" data-zh="協調與營運">Coordination and operations</span></h3>
+        <p data-en="Factories, exhibitions and online stores — procurement specs, lead qualification, listings and customer follow-up." data-zh="工廠、展覽與網店——採購規格、線索篩選、上架與客戶跟進。">Factories, exhibitions and online stores — procurement specs, lead qualification, listings and customer follow-up.</p>
+        <div class="tags"><span data-en="Supplier coordination" data-zh="供應商協調">Supplier coordination</span><span data-en="Exhibitions" data-zh="展覽統籌">Exhibitions</span><span>HKTVmall</span><span data-en="Facebook ads support" data-zh="Facebook 廣告協助">Facebook ads support</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer>
+    <div class="foot">
+      <div>
+        <div class="big">Liang Xi (Lamsy) <span class="zh">梁希</span></div>
+        <p data-en="Shenzhen and Hong Kong · IANG valid to September 2027 · Cantonese, Putonghua and English (IELTS 7.0). The fastest way to see how I work is to open the work itself:"
+           data-zh="深圳和香港 · IANG 至 2027 年 9 月 · 粵語、普通話及英語（IELTS 7.0）。想了解我如何做事，最快的方法是直接打開作品：">Shenzhen and Hong Kong · IANG valid to September 2027 · Cantonese, Putonghua and English (IELTS 7.0). The fastest way to see how I work is to open the work itself:</p>
+      </div>
+      <div class="foot-links">
+        <button type="button" data-copy-email="liangxi1208@outlook.com" title="liangxi1208@outlook.com" aria-label="Email me — copy email address liangxi1208@outlook.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          <span class="copy-label" aria-live="polite" data-en="Email me" data-zh="電郵聯絡">Email me</span>
+        </button>
+        <a href="https://wa.me/85259578814" target="_blank" rel="noopener" aria-label="WhatsApp Me">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          WhatsApp Me
+        </a>
+        <a href="https://cvfn6bfrd8-star.github.io/hk-rent-dashboard/" target="_blank" rel="noopener" data-en="Rental dashboard" data-zh="租房看板">Rental dashboard</a>
+        <a href="https://buddylala.ai/en/" target="_blank" rel="noopener">Buddylala.ai</a>
+        <a href="https://www.petchillhk.com" target="_blank" rel="noopener" data-en="Company site" data-zh="公司網站">Company site</a>
+        <a href="https://sticker.weixin.qq.com/cgi-bin/mmemoticon-bin/emoticonview?oper=single&amp;t=shop/detail&amp;productid=aL2PCfwK/89qO7sF6/+I+UDhfwEjhec2ZNvdnLLJRd/Mmdzo2XAvONz/lLddwHDwUFensR7uZ4YoE9iHUVGbPuQUV+s4oBD26oaA4pg3IsJs=" target="_blank" rel="noopener">HELLO MEOW</a>
+      </div>
+    </div>
+    <div class="colophon">
+      <span data-en="© 2026 Liang Xi (Lamsy)" data-zh="© 2026 梁希 Liang Xi (Lamsy)">© 2026 Liang Xi (Lamsy)</span>
+      <span data-en="AI design · Project coordination · Data analytics" data-zh="AI 設計 · 項目協調 · 數據分析">AI design · Project coordination · Data analytics</span>
+    </div>
+  </footer>
+
+
+  <!-- AI video popup -->
+  <div class="video-modal" id="video-modal" hidden role="dialog" aria-modal="true" aria-labelledby="video-modal-title">
+    <div class="video-box">
+      <div class="video-head">
+        <span class="video-title" id="video-modal-title" data-en="AI Short Video — Cat Eating Cat Food" data-zh="AI 短視頻 — 貓咪吃貓糧">AI Short Video — Cat Eating Cat Food</span>
+        <button type="button" class="video-close" id="video-close" aria-label="Close video">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <video id="video-player" controls playsinline loop preload="none"
+             poster="assets/asset-05-c5b523f269247c6b.jpg" src="assets/asset-04-833562273a168604.mp4"></video>
+      <p class="video-note" id="video-modal-note" data-en="AI-assisted short video · 5 seconds · plays on loop" data-zh="AI 輔助創作短視頻 · 5 秒 · 循環播放">AI-assisted short video · 5 seconds · plays on loop</p>
+    </div>
+  </div>
+
+
+</main>
+
+<script>
+(function(){
+  var nodes = document.querySelectorAll("[data-en][data-zh]");
+  var btnEn = document.getElementById("lang-en");
+  var btnZh = document.getElementById("lang-zh");
+  function setLang(lang){
+    nodes.forEach(function(el){
+      el.innerHTML = lang === "zh" ? el.getAttribute("data-zh") : el.getAttribute("data-en");
+    });
+    document.documentElement.lang = lang === "zh" ? "zh-Hant" : "en";
+    document.title = lang === "zh" ? "梁希 Liang Xi (Lamsy) — 作品集" : "Liang Xi (Lamsy) 梁希 — Portfolio";
+    btnEn.setAttribute("aria-pressed", lang === "en" ? "true" : "false");
+    btnZh.setAttribute("aria-pressed", lang === "zh" ? "true" : "false");
+  }
+  btnEn.addEventListener("click", function(){ setLang("en"); });
+  btnZh.addEventListener("click", function(){ setLang("zh"); });
+
+  /* ---------- Email me : click copies the address, label confirms ---------- */
+  document.querySelectorAll("[data-copy-email]").forEach(function(btn){
+    var label = btn.querySelector(".copy-label");
+    var timer = null;
+    function feedback(ok){
+      var zh = document.documentElement.lang === "zh-Hant";
+      if (label) label.textContent = ok ? (zh ? "已複製 ✓" : "Copied ✓") : btn.getAttribute("data-copy-email");
+      btn.classList.toggle("copied", ok);
+      if (timer) clearTimeout(timer);
+      timer = setTimeout(function(){
+        btn.classList.remove("copied");
+        if (label) label.textContent = document.documentElement.lang === "zh-Hant" ? label.getAttribute("data-zh") : label.getAttribute("data-en");
+      }, ok ? 2400 : 5000);
+    }
+    function fallbackCopy(text){
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
+      document.body.removeChild(ta);
+      feedback(ok);
+    }
+    btn.addEventListener("click", function(){
+      var text = btn.getAttribute("data-copy-email");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function(){ feedback(true); }, function(){ fallbackCopy(text); });
+      } else {
+        fallbackCopy(text);
+      }
+    });
+  });
+
+
+  var filters = document.querySelectorAll("[data-filter]");
+  var projects = document.querySelectorAll(".project[data-cat]");
+  filters.forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var f = btn.getAttribute("data-filter");
+      filters.forEach(function(b){ b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
+      projects.forEach(function(p){
+        var cats = p.getAttribute("data-cat").split(/\s+/);
+        p.hidden = !(f === "all" || cats.indexOf(f) !== -1);
+      });
+    });
+  });
+
+  /* ---------- poster carousel ---------- */
+  var viewport = document.getElementById("poster-viewport");
+  if (viewport) {
+    var carousel = document.getElementById("poster-carousel");
+    var slides = Array.prototype.slice.call(viewport.children);
+    var dotsWrap = document.getElementById("poster-dots");
+    var counter = document.getElementById("poster-counter");
+    var prevBtn = document.getElementById("poster-prev");
+    var nextBtn = document.getElementById("poster-next");
+    var brandBtns = document.querySelectorAll("[data-brand-filter]");
+    var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var visible = slides.slice();
+    var index = 0;
+    var autoTimer = null, resumeTimer = null;
+    var inView = true, interacting = false, lightboxOpen = false;
+
+    slides.forEach(function(s){
+      s.querySelectorAll("img").forEach(function(img){ img.draggable = false; });
+    });
+
+    function slideLeft(s){ return s.offsetLeft - viewport.offsetLeft; }
+    function updateUI(){
+      Array.prototype.forEach.call(dotsWrap.children, function(d, i){
+        d.classList.toggle("active", i === index);
+        if (i === index) d.setAttribute("aria-current", "true");
+        else d.removeAttribute("aria-current");
+      });
+      counter.textContent = (visible.length ? index + 1 : 0) + " / " + visible.length;
+      prevBtn.disabled = visible.length < 2;
+      nextBtn.disabled = visible.length < 2;
+    }
+    function buildDots(){
+      dotsWrap.innerHTML = "";
+      visible.forEach(function(s, i){
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "carousel-dot";
+        b.setAttribute("aria-label", "Go to poster " + (i + 1) + " of " + visible.length);
+        b.addEventListener("click", function(){ goTo(i); restartAuto(); });
+        dotsWrap.appendChild(b);
+      });
+      updateUI();
+    }
+    function goTo(i, instant){
+      if (!visible.length) return;
+      index = ((i % visible.length) + visible.length) % visible.length;
+      viewport.scrollTo({
+        left: slideLeft(visible[index]),
+        behavior: (instant || reduceMotion) ? "auto" : "smooth"
+      });
+      updateUI();
+    }
+    function nearestIndex(){
+      var best = 0, bestDist = Infinity;
+      visible.forEach(function(s, i){
+        var d = Math.abs(slideLeft(s) - viewport.scrollLeft);
+        if (d < bestDist) { bestDist = d; best = i; }
+      });
+      return best;
+    }
+    var scrollRaf = null;
+    viewport.addEventListener("scroll", function(){
+      if (scrollRaf) return;
+      scrollRaf = requestAnimationFrame(function(){
+        scrollRaf = null;
+        var n = nearestIndex();
+        if (n !== index) { index = n; updateUI(); }
+      });
+    }, { passive: true });
+
+    prevBtn.addEventListener("click", function(){ goTo(index - 1); restartAuto(); });
+    nextBtn.addEventListener("click", function(){ goTo(index + 1); restartAuto(); });
+    viewport.addEventListener("keydown", function(e){
+      if (e.key === "ArrowLeft") { e.preventDefault(); goTo(index - 1); restartAuto(); }
+      if (e.key === "ArrowRight") { e.preventDefault(); goTo(index + 1); restartAuto(); }
+    });
+
+    brandBtns.forEach(function(btn){
+      btn.addEventListener("click", function(){
+        var f = btn.getAttribute("data-brand-filter");
+        brandBtns.forEach(function(b){ b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
+        visible = slides.filter(function(s){
+          return f === "all" || s.getAttribute("data-brand") === f;
+        });
+        slides.forEach(function(s){ s.hidden = visible.indexOf(s) === -1; });
+        index = 0;
+        buildDots();
+        viewport.scrollTo({ left: 0, behavior: "auto" });
+        restartAuto();
+      });
+    });
+
+    /* autoplay: pauses on hover, focus, touch/drag, off-screen, lightbox */
+    function startAuto(){
+      stopAuto();
+      if (reduceMotion || visible.length < 2) return;
+      autoTimer = setInterval(function(){
+        if (!inView || interacting || lightboxOpen || document.hidden) return;
+        goTo(index + 1);
+      }, 4200);
+    }
+    function stopAuto(){ if (autoTimer) { clearInterval(autoTimer); autoTimer = null; } }
+    function restartAuto(){ startAuto(); }
+    function holdAuto(){
+      interacting = true;
+      if (resumeTimer) { clearTimeout(resumeTimer); resumeTimer = null; }
+    }
+    function releaseAuto(delay){
+      if (resumeTimer) clearTimeout(resumeTimer);
+      resumeTimer = setTimeout(function(){ interacting = false; }, delay || 5000);
+    }
+    carousel.addEventListener("mouseenter", holdAuto);
+    carousel.addEventListener("mouseleave", function(){ releaseAuto(800); });
+    carousel.addEventListener("focusin", holdAuto);
+    carousel.addEventListener("focusout", function(e){
+      if (!carousel.contains(e.relatedTarget)) releaseAuto(800);
+    });
+    viewport.addEventListener("touchstart", holdAuto, { passive: true });
+    viewport.addEventListener("touchend", function(){ releaseAuto(5000); }, { passive: true });
+    viewport.addEventListener("wheel", function(){ holdAuto(); releaseAuto(3000); }, { passive: true });
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function(entries){
+        inView = entries[0].isIntersecting;
+      }, { threshold: 0.3 }).observe(carousel);
+    }
+
+    /* mouse drag to scroll (touch keeps native swipe) */
+    var dragging = false, dragMoved = false, dragStartX = 0, dragStartScroll = 0;
+    viewport.addEventListener("pointerdown", function(e){
+      holdAuto();
+      if (e.pointerType !== "mouse") return;
+      dragging = true; dragMoved = false;
+      dragStartX = e.clientX; dragStartScroll = viewport.scrollLeft;
+      viewport.classList.add("dragging");
+    });
+    viewport.addEventListener("pointermove", function(e){
+      if (!dragging) return;
+      var dx = e.clientX - dragStartX;
+      if (Math.abs(dx) > 6) dragMoved = true;
+      viewport.scrollLeft = dragStartScroll - dx;
+    });
+    function endDrag(){
+      if (!dragging) return;
+      dragging = false;
+      viewport.classList.remove("dragging");
+      goTo(nearestIndex());
+      releaseAuto(5000);
+    }
+    viewport.addEventListener("pointerup", endDrag);
+    viewport.addEventListener("pointercancel", endDrag);
+    viewport.addEventListener("click", function(e){
+      if (dragMoved) { e.preventDefault(); e.stopPropagation(); dragMoved = false; }
+    }, true);
+
+    /* lightbox */
+    var lb = document.getElementById("poster-lightbox");
+    var lbImg = document.getElementById("lightbox-img");
+    var lbCaption = document.getElementById("lightbox-caption");
+    var lbClose = document.getElementById("lightbox-close");
+    var lbPrev = document.getElementById("lightbox-prev");
+    var lbNext = document.getElementById("lightbox-next");
+    var lbList = [], lbIndex = 0, lastFocus = null;
+    function showLb(){
+      var item = lbList[lbIndex];
+      lbImg.src = item.src;
+      lbImg.alt = item.alt;
+      lbCaption.textContent = item.caption;
+      lbPrev.disabled = lbList.length < 2;
+      lbNext.disabled = lbList.length < 2;
+    }
+    function openLightbox(anchor){
+      var zh = document.documentElement.lang === "zh-Hant";
+      lbList = [];
+      if (anchor.classList.contains("shot-open")) {
+        document.querySelectorAll(".shot-open").forEach(function(a){
+          var img = a.querySelector("img");
+          if (!img) return;
+          var caption = a.getAttribute(zh ? "data-lb-zh" : "data-lb-en") || img.alt;
+          lbList.push({ anchor: a, src: img.getAttribute("src"), alt: img.alt, caption: caption });
+        });
+      } else visible.forEach(function(s){
+        s.querySelectorAll("a").forEach(function(a){
+          var img = a.querySelector("img");
+          if (!img) return;
+          var caption = a.getAttribute(zh ? "data-lb-zh" : "data-lb-en");
+          if (!caption) {
+            var brand = s.querySelector(".brand-line");
+            var h = s.querySelector("h3");
+            caption = (brand ? brand.textContent + " · " : "") + (h ? h.textContent : "");
+          }
+          lbList.push({ anchor: a, src: img.getAttribute("src"), alt: img.alt, caption: caption });
+        });
+      });
+      lbIndex = -1;
+      lbList.forEach(function(item, i){ if (item.anchor === anchor) lbIndex = i; });
+      if (lbIndex === -1) return;
+      lastFocus = document.activeElement;
+      showLb();
+      lb.hidden = false;
+      lightboxOpen = true;
+      document.body.style.overflow = "hidden";
+      lbClose.focus();
+    }
+    function closeLightbox(){
+      lb.hidden = true;
+      lightboxOpen = false;
+      document.body.style.overflow = "";
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    }
+    slides.forEach(function(s){
+      s.querySelectorAll("a").forEach(function(a){
+        a.addEventListener("click", function(e){
+          e.preventDefault();
+          openLightbox(a);
+        });
+      });
+    });
+    document.querySelectorAll(".shot-open").forEach(function(a){
+      a.addEventListener("click", function(e){
+        e.preventDefault();
+        openLightbox(a);
+      });
+    });
+    lbClose.addEventListener("click", closeLightbox);
+    lbPrev.addEventListener("click", function(){
+      lbIndex = ((lbIndex - 1) % lbList.length + lbList.length) % lbList.length;
+      showLb();
+    });
+    lbNext.addEventListener("click", function(){
+      lbIndex = (lbIndex + 1) % lbList.length;
+      showLb();
+    });
+    lb.addEventListener("click", function(e){ if (e.target === lb) closeLightbox(); });
+    document.addEventListener("keydown", function(e){
+      if (!lightboxOpen) return;
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowLeft") lbPrev.click();
+      if (e.key === "ArrowRight") lbNext.click();
+    });
+
+    buildDots();
+    startAuto();
+  }
+
+  /* ---------- AI video popup : plays in a small box, no page jump ---------- */
+  var videoModal = document.getElementById("video-modal");
+  var videoPlayer = document.getElementById("video-player");
+  var videoClose = document.getElementById("video-close");
+  var videoTitle = document.getElementById("video-modal-title");
+  var videoNote = document.getElementById("video-modal-note");
+  var videoBox = videoModal ? videoModal.querySelector(".video-box") : null;
+  if (videoModal && videoPlayer && videoClose) {
+    var videoLastFocus = null;
+    function openVideo(e) {
+      e.preventDefault();
+      var trigger = e.currentTarget;
+      var src = trigger.getAttribute("data-video") || trigger.getAttribute("href");
+      var poster = trigger.getAttribute("data-poster");
+      var titleEn = trigger.getAttribute("data-title-en");
+      var titleZh = trigger.getAttribute("data-title-zh");
+      if (src && videoPlayer.getAttribute("src") !== src) {
+        videoPlayer.pause();
+        videoPlayer.setAttribute("src", src);
+        if (poster) videoPlayer.setAttribute("poster", poster);
+        videoPlayer.load();
+      }
+      if (videoTitle && titleEn && titleZh) {
+        videoTitle.setAttribute("data-en", titleEn);
+        videoTitle.setAttribute("data-zh", titleZh);
+        videoTitle.textContent = document.documentElement.lang === "zh-Hant" ? titleZh : titleEn;
+      }
+      var noteEn = trigger.getAttribute("data-note-en");
+      var noteZh = trigger.getAttribute("data-note-zh");
+      if (videoNote && noteEn && noteZh) {
+        videoNote.setAttribute("data-en", noteEn);
+        videoNote.setAttribute("data-zh", noteZh);
+        videoNote.textContent = document.documentElement.lang === "zh-Hant" ? noteZh : noteEn;
+      }
+      if (videoBox) {
+        if (trigger.getAttribute("data-aspect") === "square") videoBox.classList.add("is-square");
+        else videoBox.classList.remove("is-square");
+      }
+      videoLastFocus = document.activeElement;
+      videoModal.hidden = false;
+      document.body.style.overflow = "hidden";
+      try { videoPlayer.currentTime = 0; } catch (err) {}
+      var p = videoPlayer.play();
+      if (p && p.catch) p.catch(function(){});
+      videoClose.focus();
+    }
+    function closeVideo() {
+      videoPlayer.pause();
+      videoModal.hidden = true;
+      document.body.style.overflow = "";
+      if (videoLastFocus && videoLastFocus.focus) videoLastFocus.focus();
+    }
+    document.querySelectorAll(".video-open").forEach(function(el) {
+      el.addEventListener("click", openVideo);
+    });
+    videoClose.addEventListener("click", closeVideo);
+    videoModal.addEventListener("click", function(e) {
+      if (e.target === videoModal) closeVideo();
+    });
+    document.addEventListener("keydown", function(e) {
+      if (!videoModal.hidden && e.key === "Escape") closeVideo();
+    });
+  }
+})();
+</script>
+</body>
+</html>
