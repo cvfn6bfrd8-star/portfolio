@@ -607,7 +607,7 @@
     display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;background:#fff;
   }
 
-  /* ---------- experience : light-blue stripes, stamp-edged letter ---------- */
+  /* ---------- AI pet imagery ---------- */   .ai-pet-intro{max-width:820px;color:var(--brown-2);font-size:1rem;margin:-6px 0 0}   .ai-pet-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 26px;margin-top:44px;align-items:start}   .ai-pet-card:nth-child(4){background:var(--blue-card);transform:rotate(.8deg)}   .ai-pet-card:nth-child(5){background:var(--blush);transform:rotate(-.8deg)}   .ai-pet-card .ai-pet-open{display:block;border-radius:4px;cursor:zoom-in}   .ai-pet-card img{width:100%;height:auto;aspect-ratio:auto;object-fit:contain}   @media (max-width:900px){.ai-pet-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}   @media (max-width:600px){.ai-pet-grid{grid-template-columns:1fr;max-width:430px;margin-left:auto;margin-right:auto}}    /* ---------- experience : light-blue stripes, stamp-edged letter ---------- */
   #experience{
     background:repeating-linear-gradient(90deg,var(--blue-soft) 0 26px,#e9f2fa 26px 52px);
     box-shadow:0 0 0 100vmax var(--blue-soft);
@@ -1326,9 +1326,38 @@
     </div>
   </section>
 
-  <!-- ================= EXPERIENCE + EDUCATION ================= -->
+  <!-- ================= AI PET IMAGERY ================= -->
+<section id="ai-pet-imagery">
+  <div class="sec-head"><span class="no">04</span><h2 data-en="AI Pet Imagery" data-zh="AI 寵物影像">AI Pet Imagery</h2><span class="rule"></span></div>
+  <p class="sec-sub" data-en="AI-generated portraits and scenes based on real pets, made with care for character consistency from image to image." data-zh="以真實寵物為原型生成的 AI 影像，在不同畫面之間細心維持角色的一致性。">AI-generated portraits and scenes based on real pets, made with care for character consistency from image to image.</p>
+  <p class="ai-pet-intro" data-en="The black dog in the first three images is Duoduo, the real-life prototype behind my original character. The cat-and-dog sticker sheet and the NOMI poster feature friends' pets, reimagined while keeping each pet recognisable." data-zh="首三張圖中的黑色小狗是多多——我原創角色的真實原型。貓狗貼紙圖與 NOMI 海報則以朋友的寵物為主角，在重新想像的同時，保留每隻寵物一眼可辨的特徵。">The black dog in the first three images is Duoduo, the real-life prototype behind my original character. The cat-and-dog sticker sheet and the NOMI poster feature friends' pets, reimagined while keeping each pet recognisable.</p>
+  <div class="ai-pet-grid">
+    <figure class="character-card ai-pet-card">
+      <a class="ai-pet-open" href="assets/duoduo-umbrella.jpg" data-lb-en="Duoduo with an umbrella" data-lb-zh="撐傘的多多"><img src="assets/duoduo-umbrella.jpg" alt="AI-generated image of Duoduo, a black dog, with an umbrella" loading="lazy"></a>
+      <figcaption><h3 data-en="Duoduo with an umbrella" data-zh="撐傘的多多">Duoduo with an umbrella</h3><p data-en="Duoduo under a clear umbrella on a rainy day." data-zh="雨天裡，多多撐著透明雨傘。">Duoduo under a clear umbrella on a rainy day.</p></figcaption>
+    </figure>
+    <figure class="character-card ai-pet-card">
+      <a class="ai-pet-open" href="assets/duoduo-snow-scarf.jpg" data-lb-en="Duoduo in a snow scarf" data-lb-zh="戴著雪地圍巾的多多"><img src="assets/duoduo-snow-scarf.jpg" alt="AI-generated image of Duoduo, a black dog, wearing a scarf in the snow" loading="lazy"></a>
+      <figcaption><h3 data-en="Duoduo in a snow scarf" data-zh="戴著雪地圍巾的多多">Duoduo in a snow scarf</h3><p data-en="Wrapped up warm for the snow." data-zh="圍好圍巾，準備迎接雪天。">Wrapped up warm for the snow.</p></figcaption>
+    </figure>
+    <figure class="character-card ai-pet-card">
+      <a class="ai-pet-open" href="assets/duoduo-seaside-snow.jpg" data-lb-en="Duoduo by a snowy sea" data-lb-zh="海邊雪景中的多多"><img src="assets/duoduo-seaside-snow.jpg" alt="AI-generated image of Duoduo, a black dog, by the sea in the snow" loading="lazy"></a>
+      <figcaption><h3 data-en="Duoduo by a snowy sea" data-zh="海邊雪景中的多多">Duoduo by a snowy sea</h3><p data-en="A quiet moment where snow meets the sea." data-zh="雪與海相遇的安靜一刻。">A quiet moment where snow meets the sea.</p></figcaption>
+    </figure>
+    <figure class="character-card ai-pet-card">
+      <a class="ai-pet-open" href="assets/friend-cat-dog-stickers.jpg" data-lb-en="Cat and dog stickers" data-lb-zh="貓狗貼紙"><img src="assets/friend-cat-dog-stickers.jpg" alt="AI-generated cat and dog sticker sheet based on friends' pets" loading="lazy"></a>
+      <figcaption><h3 data-en="Cat and dog stickers" data-zh="貓狗貼紙">Cat and dog stickers</h3><p data-en="A sticker sheet based on friends' pets." data-zh="以朋友的寵物為原型設計的貼紙圖。">A sticker sheet based on friends' pets.</p></figcaption>
+    </figure>
+    <figure class="character-card ai-pet-card">
+      <a class="ai-pet-open" href="assets/nomi-poster.jpg" data-lb-en="NOMI poster" data-lb-zh="NOMI 海報"><img src="assets/nomi-poster.jpg" alt="AI-generated NOMI poster portrait based on a friend's pet" loading="lazy"></a>
+      <figcaption><h3 data-en="NOMI poster" data-zh="NOMI 海報">NOMI poster</h3><p data-en="A poster portrait based on a friend's pet." data-zh="以朋友的寵物為原型設計的海報肖像。">A poster portrait based on a friend's pet.</p></figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ================= EXPERIENCE + EDUCATION ================= -->
   <section id="experience">
-    <div class="sec-head"><span class="no">04</span><h2 data-en="Experience and education" data-zh="經歷與學歷">Experience and education</h2></div>
+    <div class="sec-head"><span class="no">05</span><h2 data-en="Experience and education" data-zh="經歷與學歷">Experience and education</h2></div>
     <div class="two-col">
       <div class="timeline">
         <div class="entry">
@@ -1391,7 +1420,7 @@
 
   <!-- ================= SKILLS ================= -->
   <section id="skills">
-    <div class="sec-head"><span class="no">05</span><h2 data-en="Skills" data-zh="技能">Skills</h2></div>
+    <div class="sec-head"><span class="no">06</span><h2 data-en="Skills" data-zh="技能">Skills</h2></div>
     <p class="sec-sub" data-en="Two directions, one toolkit: I can coordinate the operation and build the automation behind it." data-zh="兩個方向，一套工具：我既能協調營運，亦能建成背後的自動化。">Two directions, one toolkit: I can coordinate the operation and build the automation behind it.</p>
     <div class="skill-groups">
       <div class="skill-group">
@@ -1707,8 +1736,8 @@
     function openLightbox(anchor){
       var zh = document.documentElement.lang === "zh-Hant";
       lbList = [];
-      if (anchor.classList.contains("shot-open")) {
-        document.querySelectorAll(".shot-open").forEach(function(a){
+      if (anchor.classList.contains("shot-open") || anchor.classList.contains("ai-pet-open")) {
+        document.querySelectorAll(anchor.classList.contains("ai-pet-open") ? ".ai-pet-open" : ".shot-open").forEach(function(a){
           var img = a.querySelector("img");
           if (!img) return;
           var caption = a.getAttribute(zh ? "data-lb-zh" : "data-lb-en") || img.alt;
@@ -1751,7 +1780,7 @@
         });
       });
     });
-    document.querySelectorAll(".shot-open").forEach(function(a){
+    document.querySelectorAll(".shot-open, .ai-pet-open").forEach(function(a){
       a.addEventListener("click", function(e){
         e.preventDefault();
         openLightbox(a);
